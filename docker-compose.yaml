@@ -11,6 +11,7 @@ services:
             APP_VERSION: dev
             PHP_EXTENSION_XDEBUG: 0
             PHP_EXTENSION_GD: 1
+            PHP_EXTENSION_INTL: 1
             PHP_INI_MEMORY_LIMIT: 1G
             PHP_INI_ERROR_REPORTING: E_ALL
             PHP_INI_POST_MAX_SIZE: 200M

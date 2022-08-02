@@ -16,7 +16,8 @@ return new class extends Migration
         Schema::create('currencies', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->unsignedInteger('value');
+            $table->string('code');
+            $table->string('symbol');
             $table->softDeletes();
             $table->timestamps();
         });

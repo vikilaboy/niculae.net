@@ -11,7 +11,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
@@ -20,9 +20,7 @@ return new class extends Migration
             $table->string('code')->nullable();
             $table->string('vat_id')->nullable();
             $table->string('registration')->nullable();
-            $table->string('bank')->nullable();
-            $table->string('iban')->nullable();
-            $table->string('swift')->nullable();
+            $table->json('bank_accounts')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });
@@ -33,7 +31,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('companies');
     }

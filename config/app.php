@@ -41,7 +41,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool)env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -215,6 +215,11 @@ return [
     'currency' => [
         'default' => 'RON',
         'external_url' => env('CURRENCY_EXTERNAL_URL'),
+        'currency_rss_links' => [
+            'EUR' => 'https://www.bnr.ro/RSS_200003_EUR.aspx',
+            'USD' => 'https://www.bnr.ro/RSS_200004_USD.aspx',
+            'GBP' => 'https://www.bnr.ro/RSS_200014_GBP.aspx',
+        ],
         'external_currencies' => ['EUR', 'USD', 'GBP']
     ]
 ];

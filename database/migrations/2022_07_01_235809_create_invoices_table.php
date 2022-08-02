@@ -22,6 +22,11 @@ return new class extends Migration {
             $table->string('batch');
             $table->string('number');
             $table->date('due_date');
+            $table->bigInteger('total');
+            $table->bigInteger('total_items_tax_inc');
+            $table->bigInteger('total_items_tax_exc');
+            $table->bigInteger('total_tax_inc');
+            $table->bigInteger('total_tax_exc');
             $table->unsignedTinyInteger('status')->default(Invoice::STATUS_CREATED);
             $table->string('note');
             $table->timestamps();

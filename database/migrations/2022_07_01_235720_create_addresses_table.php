@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('city');
             $table->string('address');
             $table->string('zip_code')->nullable();
-            $table->string('details');
+            $table->string('details')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

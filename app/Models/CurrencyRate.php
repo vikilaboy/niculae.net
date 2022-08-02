@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Carbon\Traits\Timestamp;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * @property integer $id
+ * @property integer $currency_id
+ * @property integer $value
+ * @property Carbon $day
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ */
+class CurrencyRate extends Model
+{
+    use HasFactory;
+    use Timestamp;
+
+    protected $fillable = ['currency_id', 'value', 'day'];
+
+    protected $dates = ['created_at', 'updated_at', 'day'];
+}

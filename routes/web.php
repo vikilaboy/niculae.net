@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\IndexController;
 use Illuminate\Support\Facades\Route;
-use App\Services\Bnr;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,14 +14,4 @@ use App\Services\Bnr;
 |
 */
 
-Route::get('/', function () {
-    $curs=new Bnr("http://www.bnro.ro/nbrfxrates.xml");
-     
-    print $curs->date;
-     
-    print "<hr>";
-    print "USD: ".$curs->getExchangeRate("USD");
-    print "<hr>";
-    print "EUR: ".$curs->getExchangeRate("EUR");
-    print "<hr>";
-});
+Route::get('/', IndexController::class);

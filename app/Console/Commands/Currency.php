@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\CurrencyRate;
 use App\Services\Bnr;
 use Illuminate\Console\Command;
 use App\Models\Currency as CurrencyModel;
@@ -14,7 +15,7 @@ class Currency extends Command
      *
      * @var string
      */
-    protected $signature = 'currency:update';
+    protected $signature = 'currency:update-rates';
 
     /**
      * The console command description.
@@ -28,16 +29,35 @@ class Currency extends Command
      */
     public function handle()
     {
-        $curs = new Bnr(config('app.currency.external_url'));
-        $currencies = config('app.currency.external_currencies');
+        $this->updateHistory();
 
-        foreach ($currencies as $item) {
-            $currency = new CurrencyModel();
-            $currency->name = $item;
-            $currency->value = $curs->getExchangeRate($item) * 10000;
-            $currency->saveOrFail();
+        //$curs = new Bnr();
+        //$currencies = CurrencyModel::all();
+        //
+        ///** @var CurrencyModel $currency */
+        //foreach ($currencies as $currency) {
+        //    $currencyRate = CurrencyRate::firstOrNew(['currency_id' => $currency->id, 'day' => now()->toDateString()], ['value' => $curs->getExchangeRate($currency->code) * 10000]);
+        //    $currencyRate->saveOrFail();
+        //    $this->info(sprintf('Updated %s for %s with new value of %s', $currency->code, now()->toDateString(), $currencyRate->value / 10000));
+        //}
+    }
 
-            $this->info(sprintf('Updated %s with new value of %s', $item, $currency->value / 10000));
+    /**
+     * @throws Throwable
+     */
+    private function updateHistory()
+    {
+        $currencies = CurrencyModel::all();
+
+        /** @var CurrencyModel $currency */
+        foreach ($currencies as $currency) {
+
+            $rates = Bnr::getExchangeRateHistory($currency->code);
+            foreach ($rates as $date => $rate) {
+                $currencyRate = CurrencyRate::firstOrNew(['currency_id' => $currency->id, 'day' => $date], ['value' => $rate * 10000]);
+                $currencyRate->saveOrFail();
+                $this->info(sprintf('Updated %s for %s with new value of %s', $currency->code, $date, $currencyRate->value / 10000));
+            }
         }
     }
 }

@@ -15,6 +15,11 @@ return new class extends Migration
     {
         Schema::create('invoice_lines', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('invoice_id')->constrained('invoices');
+            $table->foreignId('tax_id')->constrained('taxes');
+            $table->bigInteger('price_tax_inc');
+            $table->bigInteger('price_tax_exc');
+            $table->integer('quantity')->default(1);
             $table->timestamps();
         });
     }
