@@ -12,11 +12,12 @@ return new class extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('contracts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('currency_id')->constrained('currencies');
+            $table->foreignId('invoice_default_currency')->constrained('currencies');
             $table->foreignId('supplier_id')->constrained('companies');
             $table->foreignId('customer_id')->constrained('companies');
             $table->foreignId('tax_id')->nullable()->default(null)->constrained('taxes');
@@ -39,7 +40,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('contracts');
     }

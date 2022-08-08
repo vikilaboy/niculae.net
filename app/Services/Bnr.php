@@ -54,7 +54,7 @@ class Bnr
     public static function getExchangeRateHistory($currency): array
     {
         if (empty(config('app.currency.currency_rss_links')[$currency])) {
-            throw new Exception(__('There is no link associated to the requested currency [:currency:]',
+            throw new Exception(__('There is no link associated to the requested currency [:currency]',
                 ['currency' => $currency]));
         }
 

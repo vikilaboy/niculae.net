@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property-read int $id
  * @property int $currency_id
+ * @property int $invoice_default_currency
  * @property int $supplier_id
  * @property int $customer_id
  * @property int|null $tax_id
@@ -31,6 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Company $customer
  * @property-read Tax $tax
  * @property-read Currency $currency
+ * @property-read Currency $invoiceDefaultCurrency
  */
 class Contract extends Model
 {
@@ -66,5 +68,10 @@ class Contract extends Model
     public function tax(): HasOne
     {
         return $this->hasOne(Tax::class, 'id', 'tax_id');
+    }
+
+    public function invoiceDefaultCurrency(): HasOne
+    {
+        return $this->hasOne(Currency::class, 'id', 'invoice_default_currency');
     }
 }

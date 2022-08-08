@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasTimestamps;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
+ * @property-read Address $address
  */
 class Company extends Model
 {
@@ -37,6 +39,11 @@ class Company extends Model
     ];
 
     protected $casts = [
-        'license_file' => 'array',
+        'bank_accounts' => 'array',
     ];
+
+    public function address(): HasOne
+    {
+        return $this->hasOne(Address::class, 'id', 'address_id');
+    }
 }

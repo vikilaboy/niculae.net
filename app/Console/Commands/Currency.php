@@ -47,7 +47,7 @@ class Currency extends Command
      */
     private function updateHistory()
     {
-        $currencies = CurrencyModel::all();
+        $currencies = CurrencyModel::query()->where('auto_update', CurrencyModel::AUTO_UPDATE_YES)->get();
 
         /** @var CurrencyModel $currency */
         foreach ($currencies as $currency) {

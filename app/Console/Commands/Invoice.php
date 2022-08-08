@@ -39,7 +39,8 @@ class Invoice extends Command
         }
 
         try {
-            $submittedIssueDate = Carbon::parse($this->ask('What is the issue date ?', now()->subDay()->toDateString()));
+            $submittedIssueDate = Carbon::parse($this->ask('What is the issue date ?',
+                now()->subDay()->toDateString()));
         } catch (\Exception $exception) {
             $this->error($exception->getMessage());
             exit;
@@ -63,15 +64,62 @@ class Invoice extends Command
         $this->info(__('Generating invoice for customer :customer', ['customer' => $contract->customer->name]));
         $this->newLine();
         $this->table(['Rate', 'Qty', 'Unit price', 'Tax', 'Value wot VAT', 'Total VAT', 'Total'],
-            [[
-                $rate,
-                $qty,
-                $this->displayPrice($unitPrice) . ' / ' . $contract->item_price,
-                $tax,
-                $this->displayPrice($valueWithoutTaxInLocalCurrency).' / '.$this->displayPrice($valueWithoutTaxInContractCurrency,$contract->currency),
-                $this->displayPrice($totalTaxInLocalCurrency).' / '.$this->displayPrice($totalTaxInContractCurrency,$contract->currency),
-                $this->displayPrice($valueWithoutTaxInLocalCurrency + $totalTaxInLocalCurrency).' / '.$this->displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency, $contract->currency),
-            ]]);
+            [
+                [
+                    $rate,
+                    $qty,
+                    $this->displayPrice($unitPrice).' / '.$contract->item_price,
+                    $tax,
+                    $this->displayPrice($valueWithoutTaxInLocalCurrency).' / '.$this->displayPrice($valueWithoutTaxInContractCurrency,
+                        $contract->currency),
+                    $this->displayPrice($totalTaxInLocalCurrency).' / '.$this->displayPrice($totalTaxInContractCurrency,
+                        $contract->currency),
+                    $this->displayPrice($valueWithoutTaxInLocalCurrency + $totalTaxInLocalCurrency).' / '.$this->displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
+                        $contract->currency),
+                ],
+            ]);
+
+        //$pdf = PDF::loadView(PdfTemplateService::getBookingInvoiceTemplate(Locale::from($invoice->getLocale())), $invoiceData);
+        //
+        //$filename = sprintf('%s_%s.pdf', __('admin.labels.receipt'), $bookingId);
+        //
+        //if ($invoiceData['department']['pdf_on_save'] == 1) {
+        //    return $pdf->download($filename);
+        //} else {
+        //    return $pdf->stream($filename);
+        //}
+
+        $params = [
+            'id' => '000219',
+            'batch' => 'VN',
+            'date' => $submittedIssueDate->toDateString(),
+            'supplier' => $contract->supplier,
+            'customer' => $contract->customer,
+            'print' => false,
+            'totalTaxInLocalCurrency' => $this->displayPrice($totalTaxInLocalCurrency),
+            'totalTaxInContractCurrency' => $this->displayPrice($totalTaxInContractCurrency, $contract->currency),
+            'totalInLocalCurrency' => $this->displayPrice($valueWithoutTaxInLocalCurrency + $totalTaxInLocalCurrency),
+            'totalInContractCurrency' => $this->displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
+                $contract->currency),
+            'products' => [
+                [
+                    'name' => $contract->default_item_text,
+                    'qty' => $qty,
+                    'um' => $contract->monetary_unit,
+                    'unitPriceContract' => $this->displayPrice($contract->item_price, $contract->currency),
+                    'unitPriceLocal' => $this->displayPrice($unitPrice),
+                    'valueWithoutTaxInLocalCurrency' => $this->displayPrice($valueWithoutTaxInLocalCurrency),
+                    'valueWithoutTaxInContractCurrency' => $this->displayPrice($valueWithoutTaxInContractCurrency,
+                        $contract->currency),
+                    'vat' => $tax,
+                    'totalTaxInLocalCurrency' => $this->displayPrice($totalTaxInLocalCurrency),
+                    'totalTaxInContractCurrency' => $this->displayPrice($totalTaxInContractCurrency,
+                        $contract->currency),
+                ],
+            ],
+        ];
+
+        view('invoice', $params)->render();
     }
 
     private function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
@@ -96,6 +144,7 @@ class Invoice extends Command
 
     private function displayPrice($price, Currency $currency = null): bool|string
     {
-        return (new \NumberFormatter('ro_RO', \NumberFormatter::CURRENCY_ACCOUNTING))->formatCurrency($price, $currency ? $currency->code : 'RON');
+        return (new \NumberFormatter('ro_RO', \NumberFormatter::CURRENCY_ACCOUNTING))->formatCurrency($price,
+            $currency ? $currency->code : 'RON');
     }
 }
