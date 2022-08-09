@@ -232,10 +232,14 @@
                             <li><span class="fw-semibold">{{ $supplier->name }}</span></li>
                             <li>{{ $supplier->vat_id ?? $supplier->code }}</li>
                             <li>{{ $supplier->registration }}</li>
-                            <li>{{ $supplier->bank_accounts[0]['bank'] }}</li>
-                            <li>{{ $supplier->bank_accounts[0]['iban'][$invoiceDefaultCurrency->code] }}</li>
                             <li><span class="text-muted">{{ __('Address') }}</span></li>
                             <li style="word-break: break-word">{{ $supplier->address->displayInline() }}</li>
+                            @foreach($supplier->bank_accounts as $bankAccount)
+                                <li>{{ $bankAccount['bank'] }}</li>
+                                @foreach($bankAccount['iban'] as $ibanCurrency => $iban)
+                                    <li>{{ $ibanCurrency }}:&nbsp;{{ $iban }}</li>
+                                @endforeach
+                            @endforeach
                         </ul>
                     </td>
                     <td>
@@ -244,10 +248,16 @@
                             <li><span class="fw-semibold">{{ $customer->name }}</span></li>
                             <li>{{ $customer->vat_id ?? $customer->code }}</li>
                             <li>{{ $customer->registration }}</li>
-                            <li>{{ $customer->bank_accounts[0]['bank'] }}</li>
-                            <li>{{ $customer->bank_accounts[0]['iban'][$invoiceDefaultCurrency->code] }}</li>
                             <li><span class="text-muted">{{ __('Address') }}</span></li>
                             <li style="word-break: break-word">{{ $customer->address->displayInline() }}</li>
+                            @if($customer->bank_accounts)
+                                @foreach($customer->bank_accounts as $bankAccount)
+                                    <li>{{ $bankAccount['bank'] }}</li>
+                                    @foreach($bankAccount['iban'] as $ibanCurrency => $iban)
+                                        <li>{{ $ibanCurrency }}:&nbsp;{{ $iban }}</li>
+                                    @endforeach
+                                @endforeach
+                            @endif
                         </ul>
                     </td>
                 </tr>
@@ -273,20 +283,39 @@
                         <td>{{ $item['um'] }}</td>
                         <td>{{ $item['qty'] }}</td>
                         <td>
-                            {{ $item['unitPriceLocal'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['unitPriceContract'] }}</small>
+                            @if($defaultCurrencyDiffersFromLocal)
+                                {{ $item['unitPriceContract'] }}
+                                <br>
+                                <small class="text-secondary">{{ $item['unitPriceLocal'] }}</small>
+                            @else
+                                {{ $item['unitPriceLocal'] }}
+                                <br>
+                                <small class="text-secondary">{{ $item['unitPriceContract'] }}</small>
+                            @endif
                         </td>
-                        <td>{{ $item['vat'] }}</td>
+                        <td>{{ $item['vat'] ?? '-' }}</td>
                         <td>
-                            {{ $item['valueWithoutTaxInLocalCurrency'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['valueWithoutTaxInContractCurrency'] }}</small>
+                            @if($defaultCurrencyDiffersFromLocal)
+                                {{ $item['valueWithoutTaxInContractCurrency'] }}
+                                <br>
+                                <small class="text-secondary">{{ $item['valueWithoutTaxInLocalCurrency'] }}</small>
+                            @else
+                                {{ $item['valueWithoutTaxInLocalCurrency'] }}
+                                <br>
+                                <small class="text-secondary">{{ $item['valueWithoutTaxInContractCurrency'] }}</small>
+                            @endif
+
                         </td>
                         <td>
-                            {{ $item['totalTaxInLocalCurrency'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['totalTaxInContractCurrency'] }}</small>
+                            @if($item['vat'])
+                                {{ $item['totalTaxInLocalCurrency'] }}
+                                <br>
+                                <small class="text-secondary">{{ $item['totalTaxInContractCurrency'] }}</small>
+                            @else
+                                {{ __('Operatiune scutita cu drept de deducere') }}
+                                /
+                                {{ __('Transaction exempt with credit') }}
+                            @endif
                         </td>
                     </tr>
                 @endforeach
@@ -301,7 +330,8 @@
                     </tr>
                 @endif
                 <tr>
-                    <td colspan="3"><p class="text-muted">Conform art. 319 alin. (29) din Legea nr. 227/2015 privind Codul Fiscal, factura este valabila fara semnatura si stampila</p></td>
+                    <td colspan="3"><p class="text-muted">Conform art. 319 alin. (29) din Legea nr. 227/2015 privind
+                            Codul Fiscal, factura este valabila fara semnatura si stampila</p></td>
                 </tr>
                 <tr>
                     <td><p>{{ __('Signature and stamp of the supplier') }}</p></td>
@@ -318,27 +348,47 @@
                             <tr>
                                 <th style="border-top:none;" class="fs-6">{{ __('Subtotal') }}</th>
                                 <td style="border-top:none;" class="text-right">
-                                    <span class="fs-6">{{ $totalInLocalCurrency }}</span>
-                                    <br>
-                                    <span class="fs-6 text-secondary">{{ $totalInContractCurrency }}</span>
+                                    @if($defaultCurrencyDiffersFromLocal)
+                                        <span class="fs-6">{{ $totalInContractCurrency }}</span>
+                                        <br>
+                                        <span class="fs-6 text-secondary">{{ $totalInLocalCurrency }}</span>
+                                    @else
+                                        <span class="fs-6">{{ $totalInLocalCurrency }}</span>
+                                        <br>
+                                        <span class="fs-6 text-secondary">{{ $totalInContractCurrency }}</span>
+                                    @endif
                                 </td>
                             </tr>
-                            <tr>
-                                <th class="fs-6">{{ __('Total tax') }}:</th>
-                                <td class="text-right">
-                                    <span class="fs-6">{{ $totalTaxInLocalCurrency }}</span>
-                                    <br>
-                                    <span class="fs-6 text-secondary">{{ $totalTaxInContractCurrency }}</span>
-                                </td>
-                            </tr>
+                            @if($tax)
+                                <tr>
+                                    <th class="fs-6">{{ __('Total tax') }}:</th>
+                                    <td class="text-right">
+                                        @if($defaultCurrencyDiffersFromLocal)
+                                            <span class="fs-6">{{ $totalTaxInContractCurrency }}</span>
+                                            <br>
+                                            <span class="fs-6 text-secondary">{{ $totalTaxInLocalCurrency }}</span>
+                                        @else
+                                            <span class="fs-6">{{ $totalTaxInLocalCurrency }}</span>
+                                            <br>
+                                            <span class="fs-6 text-secondary">{{ $totalTaxInContractCurrency }}</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endif
                             <tr>
                                 <th class="fs-5" style="border-bottom: none">
                                     {{ __('Total due') }}
                                 </th>
                                 <td class="text-right" style="border-bottom: none;">
+                                    @if($defaultCurrencyDiffersFromLocal)
+                                        <span class="fs-5">{{ $totalInContractCurrency }}</span>
+                                        <br>
+                                        <span class="fs-6 text-secondary">{{ $totalInLocalCurrency }}</span>
+                                    @else
                                     <span class="fs-5">{{ $totalInLocalCurrency }}</span>
                                     <br>
                                     <span class="fs-6 text-secondary">{{ $totalInContractCurrency }}</span>
+                                    @endif
                                 </td>
                             </tr>
                         </table>

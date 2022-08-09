@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $code
  * @property string $symbol
  * @property integer $auto_update
+ * @property bool $is_local
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
@@ -27,9 +28,14 @@ class Currency extends Model
     public const AUTO_UPDATE_YES = 1;
     public const AUTO_UPDATE_NO = 0;
 
+    public const IS_LOCAL_NO = false;
+    public const IS_LOCAL_YES = true;
+
     public $timestamps = true;
 
     public $dates = ['created_at', 'updated_at', 'deleted_at'];
 
-    protected $fillable = ['name', 'symbol', 'code', 'auto_update'];
+    public $casts = ['is_local' => 'bool'];
+
+    protected $fillable = ['name', 'symbol', 'code', 'auto_update', 'is_local'];
 }

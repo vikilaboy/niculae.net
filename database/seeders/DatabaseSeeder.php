@@ -83,16 +83,29 @@ class DatabaseSeeder extends Seeder
             'name' => 'Euro',
             'code' => 'EUR',
             'symbol' => '€',
+            'is_local' => false,
+            'auto_update' => true
         ]);
         Currency::factory()->create([
             'name' => 'US Dollar',
             'code' => 'USD',
             'symbol' => '$',
+            'is_local' => false,
+            'auto_update' => true
         ]);
         Currency::factory()->create([
             'name' => 'GBP',
             'code' => 'GBP',
             'symbol' => '£',
+            'is_local' => false,
+            'auto_update' => true
+        ]);
+        Currency::factory()->create([
+            'name' => 'RON',
+            'code' => 'RON',
+            'symbol' => 'RON',
+            'is_local' => true,
+            'auto_update' => false
         ]);
     }
 }

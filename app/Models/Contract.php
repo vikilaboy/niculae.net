@@ -74,4 +74,9 @@ class Contract extends Model
     {
         return $this->hasOne(Currency::class, 'id', 'invoice_default_currency');
     }
+
+    public function defaultCurrencyDiffersFromLocal(): bool
+    {
+        return $this->invoiceDefaultCurrency->is_local === Currency::IS_LOCAL_NO;
+    }
 }

@@ -38,7 +38,7 @@ class IndexController extends Controller
         $unitPrice = $contract->item_price * $rate;
         $valueWithoutTaxInLocalCurrency = $qty * $unitPrice;
         $valueWithoutTaxInContractCurrency = $qty * $contract->item_price;
-        $tax = $contract->tax->rate;
+        $tax = $contract->tax?->rate;
         $totalTaxInContractCurrency = $tax / 100 * $valueWithoutTaxInContractCurrency;
         $totalTaxInLocalCurrency = $tax / 100 * $valueWithoutTaxInLocalCurrency;
 
@@ -55,6 +55,8 @@ class IndexController extends Controller
         $params = [
             'id' => '000219',
             'batch' => 'VN',
+            'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
+            'tax' => $tax,
             'multiCurrency' => true,
             'currency' => $contract->currency,
             'invoiceDefaultCurrency' => $contract->invoiceDefaultCurrency,
@@ -66,8 +68,7 @@ class IndexController extends Controller
             'totalTaxInLocalCurrency' => displayPrice($totalTaxInLocalCurrency),
             'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency, $contract->currency->code),
             'totalInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency + $totalTaxInLocalCurrency),
-            'totalInContractCurrency' => displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
-                $contract->currency->code),
+            'totalInContractCurrency' => displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency, $contract->currency->code),
             'products' => [
                 [
                     'name' => $contract->default_item_text,
@@ -76,12 +77,10 @@ class IndexController extends Controller
                     'unitPriceContract' => displayPrice($contract->item_price, $contract->currency->code),
                     'unitPriceLocal' => displayPrice($unitPrice),
                     'valueWithoutTaxInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency),
-                    'valueWithoutTaxInContractCurrency' => displayPrice($valueWithoutTaxInContractCurrency,
-                        $contract->currency->code),
+                    'valueWithoutTaxInContractCurrency' => displayPrice($valueWithoutTaxInContractCurrency, $contract->currency->code),
                     'vat' => $tax,
                     'totalTaxInLocalCurrency' => displayPrice($totalTaxInLocalCurrency),
-                    'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency,
-                        $contract->currency->code),
+                    'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency, $contract->currency->code),
                 ],
             ],
         ];
