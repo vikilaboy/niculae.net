@@ -36,22 +36,22 @@ body {
     min-height: 1123px;
 }
 
-@media print {
+/*@media print {*/
 
-    .content {
-        padding: 0;
-        margin: 0 auto;
-    }
+/*    .content {*/
+/*        padding: 0;*/
+/*        margin: 0 auto;*/
+/*    }*/
 
-    html, body {
-        margin: 0;
-        box-shadow: none;
-    }
+/*    html, body {*/
+/*        margin: 0;*/
+/*        box-shadow: none;*/
+/*    }*/
 
-    div.footer {
-        page-break-after: always;
-    }
-}
+/*    div.footer {*/
+/*        page-break-after: always;*/
+/*    }*/
+/*}*/
 
 * {
     box-sizing: border-box;

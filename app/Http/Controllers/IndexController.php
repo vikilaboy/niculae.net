@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\Contract;
 use App\Models\Currency;
 use App\Models\CurrencyRate;
+use App\Models\InvoiceBatch;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -27,6 +28,17 @@ class IndexController extends Controller
             dd($exception->getMessage());
         }
 
+        if ($request->get('due-date')) {
+            try {
+                $dueDate = Carbon::parse($request->get('due-date'));
+            } catch (\Exception $exception) {
+                dd($exception->getMessage());
+            }
+        } else {
+            $dueDate = clone $submittedIssueDate;
+            $dueDate->addDays($contract->invoice_due_date ?? 1);
+        }
+
         $qty = (int)$request->get('qty', 168);
 
         $rate = 1;
@@ -34,6 +46,8 @@ class IndexController extends Controller
         if ($contract->currency) {
             $rate = $this->getExchangeRate($submittedIssueDate, $contract->currency);
         }
+
+        $invoiceBatch = InvoiceBatch::query()->findOrFail($request->get('invoice-batch'));
 
         $unitPrice = $contract->item_price * $rate;
         $valueWithoutTaxInLocalCurrency = $qty * $unitPrice;
@@ -53,15 +67,16 @@ class IndexController extends Controller
         //}
 
         $params = [
-            'id' => '000219',
-            'batch' => 'VN',
+            'id' => $invoiceBatch->starting_with,
+            'batch' => $invoiceBatch->batch,
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $tax,
             'multiCurrency' => true,
             'currency' => $contract->currency,
             'invoiceDefaultCurrency' => $contract->invoiceDefaultCurrency,
             'currencyRate' => $rate,
-            'date' => $submittedIssueDate->toDateString(),
+            'issueDate' => $submittedIssueDate->toDateString(),
+            'dueDate' => $dueDate->toDateString(),
             'supplier' => $contract->supplier,
             'customer' => $contract->customer,
             'print' => false,

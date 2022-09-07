@@ -217,8 +217,8 @@
                         <div class="text-end">
                             <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }} #{{ $batch }}{{ $id }}</p>
                             <ul class="list-condensed list-unstyled fs-5">
-                                <li>{{ __('Issue date') }}: <span class="text-semibold">{{ $date }}</span></li>
-                                <li>{{ __('Due date') }}: <span class="text-semibold">{{ $date }}</span></li>
+                                <li>{{ __('Issue date') }}: <span class="text-semibold">{{ $issueDate }}</span></li>
+                                <li>{{ __('Due date') }}: <span class="text-semibold">{{ $dueDate }}</span></li>
                             </ul>
                         </div>
                     </td>
@@ -266,13 +266,13 @@
                 <thead>
                 <tr>
                     <th>{{ __('No.') }}</th>
-                    <th>{{ __('Product or service name ') }}</th>
+                    <th>{{ __('Product or service name') }}</th>
                     <th>{{ __('Unit type') }}</th>
                     <th>{{ __('Quantity') }}</th>
-                    <th class="text-center">{{ __('Unit price V.A.T. excl.') }}</th>
-                    <th class="text-center">{{ __('V.A.T.') }}<br>-%-</th>
+                    <th class="text-center">{{ __('Unit price VAT excl.') }}</th>
+                    <th class="text-center">{{ __('VAT') }}<br>-%-</th>
                     <th class="text-center">{{ __('Value') }}</th>
-                    <th class="text-center">{{ __('Total V.A.T.') }}</th>
+                    <th class="text-center">{{ __('Total VAT') }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -330,8 +330,7 @@
                     </tr>
                 @endif
                 <tr>
-                    <td colspan="3"><p class="text-muted">Conform art. 319 alin. (29) din Legea nr. 227/2015 privind
-                            Codul Fiscal, factura este valabila fara semnatura si stampila</p></td>
+                    <td colspan="3"><p class="text-muted">{{ __('According to art. 319 para. (29) from Law no. 227/2015 regarding the Fiscal Code, the invoice is valid without signature and stamp') }}</p></td>
                 </tr>
                 <tr>
                     <td><p>{{ __('Signature and stamp of the supplier') }}</p></td>
