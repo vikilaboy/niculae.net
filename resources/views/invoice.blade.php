@@ -312,8 +312,6 @@
                                 <br>
                                 <small class="text-secondary">{{ $item['totalTaxInContractCurrency'] }}</small>
                             @else
-                                {{ __('Operatiune scutita cu drept de deducere') }}
-                                /
                                 {{ __('Transaction exempt with credit') }}
                             @endif
                         </td>

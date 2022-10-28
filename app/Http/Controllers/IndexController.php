@@ -9,6 +9,7 @@ use App\Models\CurrencyRate;
 use App\Models\InvoiceBatch;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class IndexController extends Controller
 {
@@ -71,6 +72,7 @@ class IndexController extends Controller
             'batch' => $invoiceBatch->batch,
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $tax,
+            'defaultLanguage' => $request->get('lang', App::getLocale()),
             'multiCurrency' => true,
             'currency' => $contract->currency,
             'invoiceDefaultCurrency' => $contract->invoiceDefaultCurrency,
@@ -99,6 +101,10 @@ class IndexController extends Controller
                 ],
             ],
         ];
+
+        if ($params['defaultLanguage'] !== App::getLocale()) {
+            return view('invoice-'.$params['defaultLanguage'], $params);
+        }
 
         return view('invoice', $params);
     }

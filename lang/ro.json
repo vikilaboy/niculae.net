@@ -14,5 +14,9 @@
     "No.": "Nr.",
     "Unit price VAT excl.": "Preț unitar fără TVA",
     "VAT": "TVA",
-    "Total VAT": "Total TVA"
+    "Total VAT": "Total TVA",
+    "Transaction exempt with credit": "Operatiune scutita cu drept de deducere",
+    "The name of the delegate": "Numele delegatului",
+    "BNR exchange rate": "Curs BNR",
+    "Signatures": "Semnaturi"
 }
