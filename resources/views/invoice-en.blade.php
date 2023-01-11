@@ -60,7 +60,7 @@
             }
 
             div.footer {
-                page-break-after: always;
+                page-break-after: auto;
             }
         }
 
@@ -120,6 +120,11 @@
 
         .mt-50 {
             margin-top: 50px;
+        }
+
+        .company-title {
+            color: lightgrey;
+            font-size: 4rem;
         }
 
         /* components */
@@ -214,14 +219,14 @@
             <table class="table table-xs no-border">
                 <tr>
                     <td>
+                        <p class="company-title">{{ $supplier->market_name }}</p>
+                    </td>
+                    <td>
                         <div class="text-end">
-                            <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }}
-                                / {{ __('Invoice', [], $defaultLanguage) }} #{{ $batch }}{{ $id }}</p>
+                            <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }}/ {{ __('Invoice', [], $defaultLanguage) }} #{{ $batch }}{{ $id }}</p>
                             <ul class="list-condensed list-unstyled fs-5">
-                                <li>{{ __('Issue date') }} ({{ __('Issue date', [], $defaultLanguage) }}): <span
-                                        class="text-semibold">{{ $issueDate }}</span></li>
-                                <li>{{ __('Due date') }} ({{ __('Due date', [], $defaultLanguage) }}): <span
-                                        class="text-semibold">{{ $dueDate }}</span></li>
+                                <li>{{ __('Issue date') }} ({{ __('Issue date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $issueDate }}</span></li>
+                                <li>{{ __('Due date') }} ({{ __('Due date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $dueDate }}</span></li>
                             </ul>
                         </div>
                     </td>
@@ -230,19 +235,16 @@
             <table class="table table-xs v-align-top">
                 <tr>
                     <td>
-                        <span
-                            class="text-muted">{{ __('Supplier') }} / {{ __('Supplier', [], $defaultLanguage) }}</span>
+                        <span class="text-muted">{{ __('Supplier') }} / {{ __('Supplier', [], $defaultLanguage) }}</span>
                         <ul class="list-condensed list-unstyled">
                             <li><span class="fw-semibold">{{ $supplier->name }}</span></li>
                             <li>{{ $supplier->vat_id ?? $supplier->code }}</li>
                             <li>{{ $supplier->registration }}</li>
-                            <li><span
-                                    class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span>
-                            </li>
+                            <li><span class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span></li>
                             <li style="word-break: break-word">{{ $supplier->address->displayInline() }}</li>
                             @foreach($supplier->bank_accounts as $bankAccount)
-                                <li>{{ $bankAccount['bank'] }}</li>
-                                <li>{{ $bankAccount['swift'] }}</li>
+                                <li>{{ __('Bank') }}:&nbsp;{{ $bankAccount['bank'] }}</li>
+                                <li>{{ __('SWIFT') }}:&nbsp;{{ $bankAccount['swift'] }}</li>
                                 @foreach($bankAccount['iban'] as $ibanCurrency => $iban)
                                     <li>{{ $ibanCurrency }}:&nbsp;{{ $iban }}</li>
                                 @endforeach
@@ -250,14 +252,13 @@
                         </ul>
                     </td>
                     <td>
-                        <span
-                            class="text-muted">{{ __('Customer') }} / {{ __('Customer', [], $defaultLanguage) }}</span>
+                        <span class="text-muted">{{ __('Customer') }} / {{ __('Customer', [], $defaultLanguage) }}</span>
                         <ul class="list-condensed list-unstyled">
                             <li><span class="fw-semibold">{{ $customer->name }}</span></li>
                             <li>{{ $customer->vat_id ?? $customer->code }}</li>
                             <li>{{ $customer->registration }}</li>
-                            <li><span
-                                    class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span>
+                            <li>
+                                <span class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span>
                             </li>
                             <li style="word-break: break-word">{{ $customer->address->displayInline() }}</li>
                             @if($customer->bank_accounts)
@@ -276,21 +277,13 @@
                 <thead>
                 <tr>
                     <th>{{ __('No.') }}<br/><span class="text-muted">{{ __('No.',[], $defaultLanguage) }}</span></th>
-                    <th>{{ __('Product or service name') }}<br><span
-                            class="text-muted">{{ __('Product or service name', [], $defaultLanguage) }}</span></th>
-                    <th>{{ __('Unit type') }}<br><span
-                            class="text-muted">{{ __('Unit type', [], $defaultLanguage) }}</span></th>
-                    <th>{{ __('Quantity') }}<br><span
-                            class="text-muted">{{ __('Quantity', [], $defaultLanguage) }}</span></th>
-                    <th class="text-center">{{ __('Unit price VAT excl.') }}<br><span
-                            class="text-muted">{{ __('Unit price VAT excl.', [], $defaultLanguage) }}</span></th>
-                    <th class="text-center">{{ __('VAT') }}<br><span
-                            class="text-muted"> {{ __('VAT', [], $defaultLanguage) }}</span><br>-%-
-                    </th>
-                    <th class="text-center">{{ __('Value') }}<br><span
-                            class="text-muted">{{ __('Value', [], $defaultLanguage) }}</span></th>
-                    <th class="text-center">{{ __('Total VAT') }}<br><span
-                            class="text-muted">{{ __('Total VAT', [], $defaultLanguage) }}</span></th>
+                    <th>{{ __('Product or service name') }}<br><span class="text-muted">{{ __('Product or service name', [], $defaultLanguage) }}</span></th>
+                    <th>{{ __('Unit type') }}<br><span class="text-muted">{{ __('Unit type', [], $defaultLanguage) }}</span></th>
+                    <th>{{ __('Quantity') }}<br><span class="text-muted">{{ __('Quantity', [], $defaultLanguage) }}</span></th>
+                    <th class="text-center">{{ __('Unit price VAT excl.') }}<br><span class="text-muted">{{ __('Unit price VAT excl.', [], $defaultLanguage) }}</span></th>
+                    <th class="text-center">{{ __('VAT') }}<br><span class="text-muted"> {{ __('VAT', [], $defaultLanguage) }}</span><br>-%-</th>
+                    <th class="text-center">{{ __('Value') }}<br><span class="text-muted">{{ __('Value', [], $defaultLanguage) }}</span></th>
+                    <th class="text-center">{{ __('Total VAT') }}<br><span class="text-muted">{{ __('Total VAT', [], $defaultLanguage) }}</span></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -344,9 +337,7 @@
             <table class="table table-xs v-align-top">
                 @if($multiCurrency)
                     <tr>
-                        <td colspan="3"><p>{{ __('BNR exchange rate') }} / <span
-                                    class="text-muted">{{ __('BNR exchange rate', [], $defaultLanguage) }}</span>
-                                1{{ $currency->symbol }} - {{ ($currencyRate) }}</p></td>
+                        <td colspan="3"><p>{{ __('BNR exchange rate') }} / <span class="text-muted">{{ __('BNR exchange rate', [], $defaultLanguage) }}</span>1{{ $currency->symbol }} - {{ ($currencyRate) }}</p></td>
                     </tr>
                 @endif
                 <tr>
@@ -363,8 +354,7 @@
                         <p>
                             {{ __('Signature and stamp of the supplier') }}
                             <br>
-                            <span
-                                class="text-muted">{{ __('Signature and stamp of the supplier', [], $defaultLanguage) }}</span>
+                            <span class="text-muted">{{ __('Signature and stamp of the supplier', [], $defaultLanguage) }}</span>
                         </p>
                     </td>
                     <td>
@@ -382,8 +372,7 @@
                     <td>
                         <table class="table table-xs">
                             <tr>
-                                <th style="border-top:none;" class="fs-6">{{ __('Subtotal') }}<br><span
-                                        class="text-muted">{{ __('Subtotal') }}</span></th>
+                                <th style="border-top:none;" class="fs-6">{{ __('Subtotal') }}<br><span class="text-muted">{{ __('Subtotal') }}</span></th>
                                 <td style="border-top:none;" class="text-right">
                                     @if($defaultCurrencyDiffersFromLocal)
                                         <span class="fs-6">{{ $totalInContractCurrency }}</span>

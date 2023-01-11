@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $id
  * @property integer $address_id
  * @property string $name
+ * @property string $market_name
  * @property string|null $code
  * @property string|null $vat_id
  * @property string|null $registration
@@ -30,7 +31,7 @@ class Company extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['address_id', 'name', 'code', 'vat_id', 'registration', 'bank_accounts'];
+    protected $fillable = ['address_id', 'name', 'market_name', 'code', 'vat_id', 'registration', 'bank_accounts'];
 
     protected $dates = [
         'created_at',

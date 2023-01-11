@@ -1,4 +1,12 @@
-version: '3'
+version: '3.9'
+
+networks:
+  lb:
+    name: lb
+  backend:
+    driver: bridge
+  common_backend:
+    name: common_backend
 
 services:
     php-fpm:
@@ -40,7 +48,7 @@ services:
             - "traefik.middlewares.headers.contentTypeNosniff=true"
             - "traefik.port=80"
             - "traefix.port=443"
-            - "traefik.docker.network=traefik_webgateway"
+            - "traefik.docker.network=lb"
         environment:
             - PHP_FPM_SOCK=php-fpm:9000
             - PHP_POST_MAX_SIZE=512M
@@ -55,11 +63,4 @@ services:
         hostname: nginx.${CONTAINER_NAME}.ro
         networks:
             - backend
-            - traefik
-networks:
-    traefik:
-        name: traefik_webgateway
-    backend:
-        driver: bridge
-    common_backend:
-        name: common_backend
+            - lb

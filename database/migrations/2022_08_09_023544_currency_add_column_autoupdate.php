@@ -12,7 +12,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('currencies', function (Blueprint $table) {
             $table->unsignedTinyInteger('auto_update')->default(Currency::AUTO_UPDATE_NO)->after('symbol');
@@ -24,7 +24,7 @@ return new class extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('currencies', function (Blueprint $table) {
             $table->dropColumn('auto_update');

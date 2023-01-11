@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
 
+
     <title>{{ __('Invoice') }} #{{ $id }}</title>
     <style>
         html, body {
@@ -32,7 +33,7 @@
         /*}*/
 
         .content {
-            min-height: calc(100vh - 450px);
+            min-height: calc(100vh - 370px);
             padding: 20px 20px 0 20px;
         }
 
@@ -50,6 +51,7 @@
         @media print {
 
             .content {
+                min-height: calc(100vh - 370px);
                 padding: 0;
                 margin: 0 auto;
             }
@@ -74,16 +76,14 @@
             min-height: 1123px;
             background: white;
             display: block;
-            margin: 0 auto;
-            margin-bottom: 0.5cm;
+            margin: 0 auto 0.5cm;
             box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
         }
 
         page {
             background: white;
             display: block;
-            margin: 0 auto;
-            margin-bottom: 0.5cm;
+            margin: 0 auto 0.5cm;
             box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
         }
 
@@ -120,6 +120,11 @@
 
         .mt-50 {
             margin-top: 50px;
+        }
+
+        .company-title {
+            color: lightgrey;
+            font-size: 4rem;
         }
 
         /* components */
@@ -213,6 +218,9 @@
         <div class="content">
             <table class="table table-xs no-border">
                 <tr>
+                    <td>
+                        <p class="company-title">{{ $supplier->market_name }}</p>
+                    </td>
                     <td>
                         <div class="text-end">
                             <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }} #{{ $batch }}{{ $id }}</p>
