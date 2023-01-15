@@ -134,7 +134,7 @@
                 <table class="table table-xs v-align-top">
                 @if($multiCurrency)
                     <tr>
-                        <td colspan="3"><p>{{ __('BNR exchange rate') }} / <span class="text-muted">{{ __('BNR exchange rate', [], $defaultLanguage) }}</span>1{{ $currency->symbol }} - {{ ($currencyRate) }}</p></td>
+                        <td colspan="3"><p>{{ __('BNR exchange rate') }} / <span class="text-muted">{{ __('BNR exchange rate', [], $defaultLanguage) }}</span>&nbsp;1{{ $currency->symbol }} - {{ ($currencyRate) }}</p></td>
                     </tr>
                 @endif
                     <tr>
