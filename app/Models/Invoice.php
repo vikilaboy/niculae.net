@@ -2,12 +2,40 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Carbon\Carbon;
+use Carbon\Traits\Timestamp;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property integer $id
+ * @property integer $supplier_id
+ * @property integer $currency_id
+ * @property integer $batch_id
+ * @property integer $type
+ * @property string $lang
+ * @property string $number
+ * @property Carbon $issue_date
+ * @property Carbon $due_date
+ * @property integer $total
+ * @property integer $total_items_tax_inc
+ * @property integer $total_items_tax_exc
+ * @property integer $total_tax_inc
+ * @property integer $total_tax_exc
+ * @property integer $status
+ * @property string $note
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Company $supplier
+ * @property Company $customer
+ * @property Currency $currency
+ * @property InvoiceBatch $batch
+ */
 class Invoice extends Model
 {
-    use HasFactory;
+    use SoftDeletes;
+    use Timestamp;
 
     public const TYPE_PROFORMA = 0;
     public const TYPE_INVOICE = 1;
@@ -19,4 +47,47 @@ class Invoice extends Model
     public const STATUS_PAID = 1;
     public const STATUS_PARTIALLY_PAID = 2;
     public const STATUS_CANCELED = 3;
+
+    public $timestamps = true;
+
+    public $dates = ['created_at', 'updated_at', 'deleted_at'];
+
+    protected $fillable = [
+        'supplier_id',
+        'currency_id',
+        'batch_id',
+        'type',
+        'lang',
+        'batch',
+        'number',
+        'issue_date',
+        'due_date',
+        'total',
+        'total_items_tax_inc',
+        'total_items_tax_exc',
+        'total_tax_inc',
+        'total_tax_exc',
+        'status',
+        'note',
+    ];
+
+    public function supplier(): HasOne
+    {
+        return $this->hasOne(Company::class, 'id', 'supplier_id');
+    }
+
+    public function customer(): HasOne
+    {
+        return $this->hasOne(Company::class, 'id', 'customer_id');
+    }
+
+    public function currency(): HasOne
+    {
+        return $this->hasOne(Currency::class, 'id', 'currency_id');
+    }
+
+    public function batch(): HasOne
+    {
+        return $this->hasOne(InvoiceBatch::class, 'id', 'batch_id');
+    }
 }
