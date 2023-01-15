@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('invoice_lines', function (Blueprint $table) {
-            $table->integer('tax_id')->nullable()->change();
+            $table->unsignedBigInteger('tax_id')->nullable()->change();
             $table->string('um')->after('price_tax_exc');
         });
     }
@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('invoice_lines', function (Blueprint $table) {
-            $table->integer('tax_id')->nullable(false)->change();
+            $table->unsignedBigInteger('tax_id')->nullable(false)->change();
             $table->dropColumn('um');
         });
     }
