@@ -11,9 +11,7 @@
     <title>{{ __('Invoice') }} #{{ $id }}</title>
 </head>
 
-@if(!empty($print))
-    <body onload="window.print();">
-    @endif
+<body>
     <div class="A4">
         <div class="content">
             <table class="table table-xs">
@@ -202,7 +200,5 @@
             </table>
         </div>
     </div>
-    @if(!empty($print))
-    </body>
-@endif
+</body>
 </html>

@@ -61,15 +61,6 @@ class IndexController extends Controller
         $totalTaxInContractCurrency = $tax / 100 * $valueWithoutTaxInContractCurrency;
         $totalTaxInLocalCurrency = $tax / 100 * $valueWithoutTaxInLocalCurrency;
 
-        //$pdf = PDF::loadView(PdfTemplateService::getBookingInvoiceTemplate(Locale::from($invoice->getLocale())), $invoiceData);
-        //
-        //$filename = sprintf('%s_%s.pdf', __('admin.labels.receipt'), $bookingId);
-        //
-        //if ($invoiceData['department']['pdf_on_save'] == 1) {
-        //    return $pdf->download($filename);
-        //} else {
-        //    return $pdf->stream($filename);
-        //}
         $lang = $request->get('lang', App::getLocale());
         $productName = $request->get('product', $contract->default_item_text);
         if ($request->has('save')) {
@@ -159,10 +150,11 @@ class IndexController extends Controller
             ],
         ];
 
+        $view = 'invoice';
         if ($params['defaultLanguage'] !== App::getLocale()) {
-            return view('invoice-'.$params['defaultLanguage'], $params);
+            $view = 'invoice-'.$params['defaultLanguage'];
         }
 
-        return view('invoice', $params);
+        return view($view, $params);
     }
 }

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -9,70 +10,67 @@
     <link rel="stylesheet" href="{{ asset('css/invoice.css', true) }}">
     <title>{{ __('Invoice') }} #{{ $id }}</title>
 </head>
-
-@if(!empty($print))
-    <body onload="window.print();">
-    @endif
-    <div class="A4">
-        <div class="content">
-            <table class="table table-xs">
-                <tr>
-                    <td>
-                        <p class="company-title">{{ $supplier->market_name }}</p>
-                    </td>
-                    <td>
-                        <div class="text-end">
-                            <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }}/ {{ __('Invoice', [], $defaultLanguage) }} #{{ $batch }}{{ $id }}</p>
-                            <ul class="list-condensed list-unstyled fs-5">
-                                <li>{{ __('Issue date') }} ({{ __('Issue date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $issueDate }}</span></li>
-                                <li>{{ __('Due date') }} ({{ __('Due date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $dueDate }}</span></li>
-                            </ul>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-            <table class="table table-xs v-align-top">
-                <tr>
-                    <td>
-                        <span class="text-muted">{{ __('Supplier') }} / {{ __('Supplier', [], $defaultLanguage) }}</span>
-                        <ul class="list-condensed list-unstyled">
-                            <li><span class="fw-semibold">{{ $supplier->name }}</span></li>
-                            <li>{{ $supplier->vat_id ?? $supplier->code }}</li>
-                            <li>{{ $supplier->registration }}</li>
-                            <li><span class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span></li>
-                            <li style="word-break: break-word">{{ $supplier->address->displayInline() }}</li>
-                            @foreach($supplier->bank_accounts as $bankAccount)
-                                <li>{{ __('Bank') }}:&nbsp;{{ $bankAccount['bank'] }}</li>
-                                <li>{{ __('SWIFT') }}:&nbsp;{{ $bankAccount['swift'] }}</li>
-                                @foreach($bankAccount['iban'] as $ibanCurrency => $iban)
-                                    <li>{{ $ibanCurrency }}:&nbsp;{{ $iban }}</li>
-                                @endforeach
-                            @endforeach
-                        </ul>
-                    </td>
-                    <td>
-                        <span class="text-muted">{{ __('Customer') }} / {{ __('Customer', [], $defaultLanguage) }}</span>
-                        <ul class="list-condensed list-unstyled">
-                            <li><span class="fw-semibold">{{ $customer->name }}</span></li>
-                            <li>{{ $customer->vat_id ?? $customer->code }}</li>
-                            <li>{{ $customer->registration }}</li>
-                            <li>
-                                <span class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span>
-                            </li>
-                            <li style="word-break: break-word">{{ $customer->address->displayInline() }}</li>
-                            @if($customer->bank_accounts)
-                                @foreach($customer->bank_accounts as $bankAccount)
-                                    <li>{{ $bankAccount['bank'] }}</li>
+    <body>
+        <div class="A4">
+            <div class="content">
+                <table class="table table-xs">
+                    <tr>
+                        <td>
+                            <p class="company-title">{{ $supplier->market_name }}</p>
+                        </td>
+                        <td>
+                            <div class="text-end">
+                                <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }}/ {{ __('Invoice', [], $defaultLanguage) }} #{{ $batch }}{{ $id }}</p>
+                                <ul class="list-condensed list-unstyled fs-5">
+                                    <li>{{ __('Issue date') }} ({{ __('Issue date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $issueDate }}</span></li>
+                                    <li>{{ __('Due date') }} ({{ __('Due date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $dueDate }}</span></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <table class="table table-xs v-align-top">
+                    <tr>
+                        <td>
+                            <span class="text-muted">{{ __('Supplier') }} / {{ __('Supplier', [], $defaultLanguage) }}</span>
+                            <ul class="list-condensed list-unstyled">
+                                <li><span class="fw-semibold">{{ $supplier->name }}</span></li>
+                                <li>{{ $supplier->vat_id ?? $supplier->code }}</li>
+                                <li>{{ $supplier->registration }}</li>
+                                <li><span class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span></li>
+                                <li style="word-break: break-word">{{ $supplier->address->displayInline() }}</li>
+                                @foreach($supplier->bank_accounts as $bankAccount)
+                                    <li>{{ __('Bank') }}:&nbsp;{{ $bankAccount['bank'] }}</li>
+                                    <li>{{ __('SWIFT') }}:&nbsp;{{ $bankAccount['swift'] }}</li>
                                     @foreach($bankAccount['iban'] as $ibanCurrency => $iban)
                                         <li>{{ $ibanCurrency }}:&nbsp;{{ $iban }}</li>
                                     @endforeach
                                 @endforeach
-                            @endif
-                        </ul>
-                    </td>
-                </tr>
-            </table>
-            <table class="table table-xs">
+                            </ul>
+                        </td>
+                        <td>
+                            <span class="text-muted">{{ __('Customer') }} / {{ __('Customer', [], $defaultLanguage) }}</span>
+                            <ul class="list-condensed list-unstyled">
+                                <li><span class="fw-semibold">{{ $customer->name }}</span></li>
+                                <li>{{ $customer->vat_id ?? $customer->code }}</li>
+                                <li>{{ $customer->registration }}</li>
+                                <li>
+                                    <span class="text-muted">{{ __('Address') }} / {{ __('Address', [], $defaultLanguage) }}</span>
+                                </li>
+                                <li style="word-break: break-word">{{ $customer->address->displayInline() }}</li>
+                                @if($customer->bank_accounts)
+                                    @foreach($customer->bank_accounts as $bankAccount)
+                                        <li>{{ $bankAccount['bank'] }}</li>
+                                        @foreach($bankAccount['iban'] as $ibanCurrency => $iban)
+                                            <li>{{ $ibanCurrency }}:&nbsp;{{ $iban }}</li>
+                                        @endforeach
+                                    @endforeach
+                                @endif
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+                <table class="table table-xs">
                 <thead>
                 <tr>
                     <th>{{ __('No.') }}<br/><span class="text-muted">{{ __('No.',[], $defaultLanguage) }}</span></th>
@@ -131,24 +129,24 @@
                 @endforeach
                 </tbody>
             </table>
-        </div>
-        <div class="footer">
-            <table class="table table-xs v-align-top">
+            </div>
+            <div class="footer">
+                <table class="table table-xs v-align-top">
                 @if($multiCurrency)
                     <tr>
                         <td colspan="3"><p>{{ __('BNR exchange rate') }} / <span class="text-muted">{{ __('BNR exchange rate', [], $defaultLanguage) }}</span>1{{ $currency->symbol }} - {{ ($currencyRate) }}</p></td>
                     </tr>
                 @endif
-                <tr>
-                    <td colspan="3">
-                        <p class="text-muted">
-                            {{ __('According to art. 319 para. (29) from Law no. 227/2015 regarding the Fiscal Code, the invoice is valid without signature and stamp') }}
-                            <br>
-                            {{ __('According to art. 319 para. (29) from Law no. 227/2015 regarding the Fiscal Code, the invoice is valid without signature and stamp', [], $defaultLanguage) }}
-                        </p>
-                    </td>
-                </tr>
-                <tr>
+                    <tr>
+                        <td colspan="3">
+                            <p class="text-muted">
+                                {{ __('According to art. 319 para. (29) from Law no. 227/2015 regarding the Fiscal Code, the invoice is valid without signature and stamp') }}
+                                <br>
+                                {{ __('According to art. 319 para. (29) from Law no. 227/2015 regarding the Fiscal Code, the invoice is valid without signature and stamp', [], $defaultLanguage) }}
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
                     <td style="border-bottom: none;">
                         <p>
                             {{ __('Signature and stamp of the supplier') }}
@@ -222,10 +220,8 @@
                         </table>
                     </td>
                 </tr>
-            </table>
+                </table>
+            </div>
         </div>
-    </div>
-    @if(!empty($print))
     </body>
-@endif
 </html>
