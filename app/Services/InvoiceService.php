@@ -13,8 +13,7 @@ class InvoiceService
         $lastInvoice = Invoice::query()
             ->where('supplier_id', $supplier->id)
             ->where('batch_id', $invoiceBatch->id)
-            ->first()
-            ->get();
+            ->first();
 
         if ($lastInvoice instanceof Invoice) {
             return $lastInvoice->number + 1;

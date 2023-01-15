@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $total_tax_inc
  * @property integer $total_tax_exc
  * @property integer $status
- * @property string $note
+ * @property string|null $note
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Company $supplier

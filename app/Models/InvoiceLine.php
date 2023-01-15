@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property integer $invoice_id
  * @property integer $tax_id
  * @property string $name
- * @property string $reference
+ * @property string|null $reference
  * @property integer $price_tax_inc
  * @property integer $price_tax_exc
  * @property string $um
