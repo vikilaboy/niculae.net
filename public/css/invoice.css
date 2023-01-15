@@ -181,8 +181,9 @@ ol, ul {
 @media print {
 
     .content {
-        min-height: 841px;
+        height: 881px;
         margin: 0 auto;
+        padding: 0;
     }
 
     html, body {
@@ -192,6 +193,7 @@ ol, ul {
 
     div.footer {
         page-break-after: auto;
+        padding: 0;
     }
 
     .A4 {
