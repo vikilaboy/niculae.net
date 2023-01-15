@@ -5,10 +5,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Contract;
 use App\Models\CurrencyRate;
+use App\Models\Invoice;
 use App\Models\InvoiceBatch;
+use App\Models\InvoiceLine;
+use App\Services\InvoiceService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 
 class IndexController extends Controller
 {
@@ -47,6 +51,7 @@ class IndexController extends Controller
             $rate = CurrencyRate::getExchangeRate($submittedIssueDate, $contract->currency);
         }
 
+        /** @var InvoiceBatch $invoiceBatch */
         $invoiceBatch = InvoiceBatch::query()->findOrFail($request->get('invoice-batch'));
 
         $unitPrice = $contract->item_price * $rate;
@@ -65,13 +70,62 @@ class IndexController extends Controller
         //} else {
         //    return $pdf->stream($filename);
         //}
+        $lang = $request->get('lang', App::getLocale());
+        if ($request->has('save')) {
+
+            DB::beginTransaction();
+            $invoice = new Invoice();
+            $invoice->fill([
+                'supplier_id' => $contract->supplier->id,
+                'customer_id' => $contract->customer->id,
+                'currency_id' => $contract->currency->id,
+                'batch_id' => $invoiceBatch->id,
+                'lang' => $lang,
+                'number' => InvoiceService::getNextNumber($contract->supplier, $invoiceBatch),
+                'issue_date' => $submittedIssueDate,
+                'due_date' => $dueDate,
+                'total' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
+                'total_items_tax_inc' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
+                'total_items_tax_exc' => $valueWithoutTaxInContractCurrency,
+                'total_tax_inc' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
+                'total_tax_exc' => $valueWithoutTaxInContractCurrency,
+
+            ]);
+
+            try {
+                $invoice->saveOrFail();
+            } catch (\Throwable $e) {
+                DB::rollBack();
+                dd($e);
+            }
+
+            $invoiceLine = new InvoiceLine();
+            $invoiceLine->fill([
+                'invoice_id' => $invoice->id,
+                'tax_id' => $contract->tax?->id,
+                'name' => $request->get('product', $contract->default_item_text),
+                'price_tax_inc' => $totalTaxInContractCurrency,
+                'price_tax_exc' => $valueWithoutTaxInContractCurrency,
+                'quantity' => $qty,
+                'um' => $contract->monetary_unit,
+            ]);
+
+            try {
+                $invoiceLine->saveOrFail();
+            } catch (\Throwable $e) {
+                DB::rollBack();
+                dd($e);
+            }
+
+            DB::commit();
+        }
 
         $params = [
             'id' => $invoiceBatch->starting_with,
             'batch' => $invoiceBatch->batch,
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $tax,
-            'defaultLanguage' => $request->get('lang', App::getLocale()),
+            'defaultLanguage' => $lang,
             'multiCurrency' => true,
             'currency' => $contract->currency,
             'invoiceDefaultCurrency' => $contract->invoiceDefaultCurrency,
@@ -84,7 +138,8 @@ class IndexController extends Controller
             'totalTaxInLocalCurrency' => displayPrice($totalTaxInLocalCurrency),
             'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency, $contract->currency->code),
             'totalInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency + $totalTaxInLocalCurrency),
-            'totalInContractCurrency' => displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency, $contract->currency->code),
+            'totalInContractCurrency' => displayPrice($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
+                $contract->currency->code),
             'products' => [
                 [
                     'name' => $contract->default_item_text,
@@ -93,10 +148,12 @@ class IndexController extends Controller
                     'unitPriceContract' => displayPrice($contract->item_price, $contract->currency->code),
                     'unitPriceLocal' => displayPrice($unitPrice),
                     'valueWithoutTaxInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency),
-                    'valueWithoutTaxInContractCurrency' => displayPrice($valueWithoutTaxInContractCurrency, $contract->currency->code),
+                    'valueWithoutTaxInContractCurrency' => displayPrice($valueWithoutTaxInContractCurrency,
+                        $contract->currency->code),
                     'vat' => $tax,
                     'totalTaxInLocalCurrency' => displayPrice($totalTaxInLocalCurrency),
-                    'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency, $contract->currency->code),
+                    'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency,
+                        $contract->currency->code),
                 ],
             ],
         ];

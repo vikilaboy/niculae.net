@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property integer $id
  * @property integer $supplier_id
+ * @property integer $customer_id
  * @property integer $currency_id
  * @property integer $batch_id
  * @property integer $type
@@ -52,13 +53,18 @@ class Invoice extends Model
 
     public $dates = ['created_at', 'updated_at', 'deleted_at'];
 
+    public $attributes = [
+        'type' => self::TYPE_INVOICE,
+        'status' => self::STATUS_CREATED
+    ];
+
     protected $fillable = [
         'supplier_id',
+        'customer_id',
         'currency_id',
         'batch_id',
         'type',
         'lang',
-        'batch',
         'number',
         'issue_date',
         'due_date',

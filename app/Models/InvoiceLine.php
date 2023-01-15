@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string $reference
  * @property integer $price_tax_inc
  * @property integer $price_tax_exc
+ * @property string $um
  * @property integer $quantity
  * @property Carbon $created_at
  * @property Carbon $updated_at
