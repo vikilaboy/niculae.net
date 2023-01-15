@@ -45,7 +45,7 @@ class IndexController extends Controller
         $rate = 1;
 
         if ($contract->currency) {
-            $rate = $this->getExchangeRate($submittedIssueDate, $contract->currency);
+            $rate = CurrencyRate::getExchangeRate($submittedIssueDate, $contract->currency);
         }
 
         $invoiceBatch = InvoiceBatch::query()->findOrFail($request->get('invoice-batch'));
@@ -107,25 +107,5 @@ class IndexController extends Controller
         }
 
         return view('invoice', $params);
-    }
-
-    private function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
-    {
-        $currencyDate = clone $carbon;
-
-        if ($carbon->format('l') == 'Monday') {
-            $currencyDate->subDays(3);
-        } elseif ($carbon->format('l') == 'Sunday') {
-            $currencyDate->subDays(2);
-        } else {
-            $currencyDate->subDay();
-        }
-
-        $currencyRate = CurrencyRate::query()
-            ->where('currency_id', $currency->id)
-            ->where('day', $currencyDate->toDateString())
-            ->first();
-
-        return $currencyRate->value / 10000;
     }
 }

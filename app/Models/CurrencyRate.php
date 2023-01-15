@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Carbon\Traits\Timestamp;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -17,10 +16,29 @@ use Illuminate\Database\Eloquent\Model;
  */
 class CurrencyRate extends Model
 {
-    use HasFactory;
     use Timestamp;
 
     protected $fillable = ['currency_id', 'value', 'day'];
 
     protected $dates = ['created_at', 'updated_at', 'day'];
+
+    public static function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
+    {
+        $currencyDate = clone $carbon;
+
+        if ($carbon->format('l') == 'Monday') {
+            $currencyDate->subDays(3);
+        } elseif ($carbon->format('l') == 'Sunday') {
+            $currencyDate->subDays(2);
+        } else {
+            $currencyDate->subDay();
+        }
+
+        $currencyRate = CurrencyRate::query()
+            ->where('currency_id', $currency->id)
+            ->where('day', $currencyDate->toDateString())
+            ->first();
+
+        return $currencyRate->value / 10000;
+    }
 }

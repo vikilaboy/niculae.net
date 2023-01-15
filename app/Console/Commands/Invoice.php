@@ -51,7 +51,7 @@ class Invoice extends Command
         $rate = 1;
 
         if ($contract->currency) {
-            $rate = $this->getExchangeRate($submittedIssueDate, $contract->currency);
+            $rate = CurrencyRate::getExchangeRate($submittedIssueDate, $contract->currency);
         }
 
         $unitPrice = $contract->item_price * $rate;
@@ -120,26 +120,6 @@ class Invoice extends Command
         ];
 
         view('invoice', $params)->render();
-    }
-
-    private function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
-    {
-        $currencyDate = clone $carbon;
-
-        if ($carbon->format('l') == 'Monday') {
-            $currencyDate->subDays(3);
-        } elseif ($carbon->format('l') == 'Sunday') {
-            $currencyDate->subDays(2);
-        } else {
-            $currencyDate->subDay();
-        }
-
-        $currencyRate = CurrencyRate::query()
-            ->where('currency_id', $currency->id)
-            ->where('day', $currencyDate->toDateString())
-            ->first();
-
-        return $currencyRate->value / 10000;
     }
 
     private function displayPrice($price, Currency $currency = null): bool|string
