@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Carbon\Traits\Timestamp;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -32,6 +34,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Company $customer
  * @property Currency $currency
  * @property InvoiceBatch $batch
+ * @property Collection<InvoiceLine> $invoice_lines
  */
 class Invoice extends Model
 {
@@ -95,5 +98,10 @@ class Invoice extends Model
     public function batch(): HasOne
     {
         return $this->hasOne(InvoiceBatch::class, 'id', 'batch_id');
+    }
+
+    public function invoice_lines(): HasMany
+    {
+        return $this->hasMany(InvoiceLine::class, 'invoice_id', 'id');
     }
 }
