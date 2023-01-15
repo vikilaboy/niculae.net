@@ -8,13 +8,11 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
     public function up(): void
     {
         Schema::table('invoices', function (Blueprint $table) {
-            $table->foreignId('batch_id')->constrained('invoice_batches');
+            $table->foreignId('batch_id')->after('currency_id')->constrained('invoice_batches');
             $table->dropColumn('batch');
             $table->string('lang')->nullable()->after('type');
             $table->date('issue_date')->nullable()->after('number');
@@ -24,8 +22,6 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
     public function down(): void
     {
