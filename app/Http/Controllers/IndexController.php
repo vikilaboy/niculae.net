@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 
 use App\Models\Contract;
-use App\Models\Currency;
 use App\Models\CurrencyRate;
 use App\Models\InvoiceBatch;
 use Carbon\Carbon;

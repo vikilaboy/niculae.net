@@ -57,7 +57,7 @@ class Invoice extends Command
         $unitPrice = $contract->item_price * $rate;
         $valueWithoutTaxInLocalCurrency = $qty * $unitPrice;
         $valueWithoutTaxInContractCurrency = $qty * $contract->item_price;
-        $tax = $contract->tax->rate;
+        $tax = $contract->tax?->rate;
         $totalTaxInContractCurrency = $tax / 100 * $valueWithoutTaxInContractCurrency;
         $totalTaxInLocalCurrency = $tax / 100 * $valueWithoutTaxInLocalCurrency;
 
