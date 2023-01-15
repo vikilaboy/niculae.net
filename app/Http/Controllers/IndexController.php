@@ -63,6 +63,7 @@ class IndexController extends Controller
 
         $lang = $request->get('lang', App::getLocale());
         $productName = $request->get('product', $contract->default_item_text);
+        $invoiceNumber = InvoiceService::getNextNumber($contract->supplier, $invoiceBatch);
         if ($request->has('save')) {
 
             DB::beginTransaction();
@@ -73,7 +74,7 @@ class IndexController extends Controller
                 'currency_id' => $contract->currency->id,
                 'batch_id' => $invoiceBatch->id,
                 'lang' => $lang,
-                'number' => InvoiceService::getNextNumber($contract->supplier, $invoiceBatch),
+                'number' => $invoiceNumber,
                 'issue_date' => $submittedIssueDate,
                 'due_date' => $dueDate,
                 'total' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
@@ -113,7 +114,7 @@ class IndexController extends Controller
         }
 
         $params = [
-            'id' => InvoiceService::getNextNumber($contract->supplier, $invoiceBatch),
+            'id' => $invoiceNumber,
             'batch' => $invoiceBatch->batch,
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $tax,
