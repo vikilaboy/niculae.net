@@ -67,14 +67,8 @@ class IndexController extends Controller
         if ($request->has('save')) {
 
             DB::beginTransaction();
-            $invoice = Invoice::query()->where('supplier_id', $contract->supplier->id)->where('batch_id', $invoiceBatch->id)->where('number', $invoiceNumber)->first();
 
-            if ($invoice instanceof Invoice) {
-                $invoiceLines = $invoice->invoice_lines;
-            } else {
-                $invoice = new Invoice();
-            }
-
+            $invoice = new Invoice();
             $invoice->fill([
                 'supplier_id' => $contract->supplier->id,
                 'customer_id' => $contract->customer->id,
@@ -99,43 +93,22 @@ class IndexController extends Controller
                 dd($e);
             }
 
-            if (!empty($invoiceLines)) {
-                foreach ($invoiceLines as $invoiceLine) {
-                    $invoiceLine->fill([
-                        'invoice_id' => $invoice->id,
-                        'tax_id' => $contract->tax?->id,
-                        'name' => $productName,
-                        'price_tax_inc' => $totalTaxInContractCurrency,
-                        'price_tax_exc' => $valueWithoutTaxInContractCurrency,
-                        'quantity' => $qty,
-                        'um' => $contract->monetary_unit,
-                    ]);
+            $invoiceLine = new InvoiceLine();
+            $invoiceLine->fill([
+                'invoice_id' => $invoice->id,
+                'tax_id' => $contract->tax?->id,
+                'name' => $productName,
+                'price_tax_inc' => $totalTaxInContractCurrency,
+                'price_tax_exc' => $valueWithoutTaxInContractCurrency,
+                'quantity' => $qty,
+                'um' => $contract->monetary_unit,
+            ]);
 
-                    try {
-                        $invoiceLine->saveOrFail();
-                    } catch (\Throwable $e) {
-                        DB::rollBack();
-                        dd($e);
-                    }
-                }
-            } else {
-                $invoiceLine = new InvoiceLine();
-                $invoiceLine->fill([
-                    'invoice_id' => $invoice->id,
-                    'tax_id' => $contract->tax?->id,
-                    'name' => $productName,
-                    'price_tax_inc' => $totalTaxInContractCurrency,
-                    'price_tax_exc' => $valueWithoutTaxInContractCurrency,
-                    'quantity' => $qty,
-                    'um' => $contract->monetary_unit,
-                ]);
-
-                try {
-                    $invoiceLine->saveOrFail();
-                } catch (\Throwable $e) {
-                    DB::rollBack();
-                    dd($e);
-                }
+            try {
+                $invoiceLine->saveOrFail();
+            } catch (\Throwable $e) {
+                DB::rollBack();
+                dd($e);
             }
 
             DB::commit();
