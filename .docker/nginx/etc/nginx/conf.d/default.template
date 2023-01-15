@@ -35,6 +35,9 @@ server {
         rewrite ^/(.*)$ /index.php/$1 last;
     }
 
+    auth_basic            "Restricted";
+    auth_basic_user_file  /etc/nginx/passwd/.htpasswd;
+
     # PROD
     location ~ ^/index\.php(/|$) {
         #if (!-f $document_root$fastcgi_script_name) {
