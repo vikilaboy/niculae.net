@@ -71,6 +71,7 @@ class IndexController extends Controller
         //    return $pdf->stream($filename);
         //}
         $lang = $request->get('lang', App::getLocale());
+        $productName = $request->get('product', $contract->default_item_text);
         if ($request->has('save')) {
 
             DB::beginTransaction();
@@ -103,7 +104,7 @@ class IndexController extends Controller
             $invoiceLine->fill([
                 'invoice_id' => $invoice->id,
                 'tax_id' => $contract->tax?->id,
-                'name' => $request->get('product', $contract->default_item_text),
+                'name' => $productName,
                 'price_tax_inc' => $totalTaxInContractCurrency,
                 'price_tax_exc' => $valueWithoutTaxInContractCurrency,
                 'quantity' => $qty,
@@ -142,7 +143,7 @@ class IndexController extends Controller
                 $contract->currency->code),
             'products' => [
                 [
-                    'name' => $contract->default_item_text,
+                    'name' => $productName,
                     'qty' => $qty,
                     'um' => $contract->monetary_unit,
                     'unitPriceContract' => displayPrice($contract->item_price, $contract->currency->code),
