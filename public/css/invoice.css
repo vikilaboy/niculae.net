@@ -1,0 +1,200 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    background: rgb(204, 204, 204);
+    font-size: 12px;
+    margin: 20px;
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    /*height: 100vh; !* Avoid the IE 10-11 `min-height` bug. *!*/
+}
+
+/*.content {*/
+/*flex: 1 0 auto; !* Prevent Chrome, Opera, and Safari from letting these items shrink to smaller than their content's default minimum size. *!*/
+/*padding: 20px;*/
+/*}*/
+/*.footer {*/
+/*flex-shrink: 0; !* Prevent Chrome, Opera, and Safari from letting these items shrink to smaller than their content's default minimum size. *!*/
+/*padding: 20px;*/
+/*}*/
+
+.content {
+    min-height: calc(100vh - 370px);
+    padding: 20px 20px 0 20px;
+}
+
+.footer {
+    padding: 20px;
+    bottom: -20px;
+}
+
+@page {
+    size: A4;
+    width: 794px;
+    min-height: 1123px;
+}
+
+* {
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+.A4 {
+    width: 794px;
+    min-height: 1123px;
+    background: white;
+    display: block;
+    margin: 0 auto 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+}
+
+page {
+    background: white;
+    display: block;
+    margin: 0 auto 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+}
+
+page[size="A4"] {
+    width: 794px;
+    min-height: 1123px;
+}
+
+page[size="Letter"] {
+    width: 794px;
+    min-height: 1123px;
+}
+
+page[size="A4"][layout="portrait"] {
+    width: 29.7cm;
+    min-height: 21cm;
+}
+
+.total {
+    font-size: 1.2em;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.mt-40 {
+    margin-top: 40px;
+}
+
+.mt-50 {
+    margin-top: 50px;
+}
+
+.company-title {
+    color: lightgrey;
+    font-size: 4rem;
+}
+
+/* components */
+.htContextMenu td, .navbar-nav > .active > a:after, .ranges ul li, .sidebar-user-material-menu > a, .table td, .table th, .table tr {
+    -webkit-transition: background-color ease-in-out .15s;
+    -o-transition: background-color ease-in-out .15s;
+    transition: background-color ease-in-out .15s;
+}
+
+.no-border {
+    border: 0 !important;
+}
+
+.mt-10 {
+    margin-top: 10px !important;
+}
+
+.content-group {
+    margin-bottom: 20px !important;
+}
+
+/* end components */
+
+/* core */
+
+.table .table {
+    background-color: #fff;
+}
+
+.table > tbody > tr > td, .table > tbody > tr > th, .table > tfoot > tr > td, .table > tfoot > tr > th, .table > thead > tr > td, .table > thead > tr > th {
+    vertical-align: middle;
+}
+
+th {
+    font-weight: 500;
+}
+
+.table > thead > tr > th {
+    border-bottom: 1px solid #bbb;
+}
+
+.text-semibold {
+    font-weight: 700;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -.015em;
+}
+
+ol, ul {
+    padding-left: 25px;
+}
+
+.list-condensed > li, .list-condensed > li .list > li {
+    margin-top: 4px;
+}
+
+.text-semibold {
+    font-weight: 500;
+}
+
+/* end core */
+
+.table {
+    margin-bottom: 0;
+}
+
+.table-responsive + .table-responsive > .table:not(.table-bordered):not(.table-framed), .table:not(.table-bordered):not(.table-framed) + .table:not(.table-bordered):not(.table-framed) {
+    border-top: 1px solid #ddd;
+}
+
+.table-xs > tbody > tr > td, .table-xs > tbody > tr > th, .table-xs > tfoot > tr > td, .table-xs > tfoot > tr > th, .table-xs > thead > tr > td, .table-xs > thead > tr > th {
+    padding: 8px 10px;
+}
+
+.v-align-top > tbody > tr > td, .v-align-top > tbody > tr > th, .v-align-top > tfoot > tr > td, .v-align-top > tfoot > tr > th, .v-align-top > thead > tr > td, .v-align-top > thead > tr > th {
+    vertical-align: top;
+}
+
+.no-border > tbody > tr > td, .no-border > tbody > tr > th, .no-border > tfoot > tr > td, .no-border > tfoot > tr > th, .no-border > thead > tr > td, .no-border > thead > tr > th {
+    border-top: none;
+}
+
+@media print {
+
+    .content {
+        min-height: 841px;
+        margin: 0 auto;
+    }
+
+    html, body {
+        margin: 0;
+        box-shadow: none;
+    }
+
+    div.footer {
+        page-break-after: auto;
+    }
+
+    .A4 {
+        box-shadow: none;
+    }
+}
