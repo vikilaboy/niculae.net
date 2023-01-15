@@ -350,14 +350,14 @@
                     </td>
                 </tr>
                 <tr>
-                    <td>
+                    <td style="border-bottom: none;">
                         <p>
                             {{ __('Signature and stamp of the supplier') }}
                             <br>
                             <span class="text-muted">{{ __('Signature and stamp of the supplier', [], $defaultLanguage) }}</span>
                         </p>
                     </td>
-                    <td>
+                    <td style="border-bottom: none;">
                         <span>{{ __('The name of the delegate') }}<br>
                             <span class="text-muted">{{ __('The name of the delegate', [], $defaultLanguage) }}</span>
                         </span>
@@ -369,7 +369,7 @@
                         <br>
                         <span>{{ __('Signatures') }} / <span class="text-muted">{{ __('Signatures', [], $defaultLanguage) }}</span>:</span>
                     </td>
-                    <td>
+                    <td style="border-bottom: none;">
                         <table class="table table-xs">
                             <tr>
                                 <th style="border-top:none;" class="fs-6">{{ __('Subtotal') }}<br><span class="text-muted">{{ __('Subtotal') }}</span></th>

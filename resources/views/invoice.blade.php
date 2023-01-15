@@ -339,8 +339,8 @@
                     <td colspan="3"><p class="text-muted">{{ __('According to art. 319 para. (29) from Law no. 227/2015 regarding the Fiscal Code, the invoice is valid without signature and stamp') }}</p></td>
                 </tr>
                 <tr>
-                    <td><p>{{ __('Signature and stamp of the supplier') }}</p></td>
-                    <td>
+                    <td style="border-bottom: none;"><p>{{ __('Signature and stamp of the supplier') }}</p></td>
+                    <td style="border-bottom: none;">
                         <span>Numele delegatului:</span><br>
                         <span>CNP:</span><br>
                         <span>B.I./C.I. seria: Nr. Eliberat(a)</span><br>
@@ -348,7 +348,7 @@
                         <span>Expedierea s-a facut in <br>prezenta noastra la data de:</span><br>
                         <span>Semnaturile ..............................</span>
                     </td>
-                    <td>
+                    <td style="border-bottom: none;">
                         <table class="table table-xs">
                             <tr>
                                 <th style="border-top:none;" class="fs-6">{{ __('Subtotal') }}</th>
