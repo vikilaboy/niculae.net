@@ -29,7 +29,7 @@ class InvoiceLine extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['invoice_id', 'tax_id', 'name', 'reference', 'price_tax_inc', 'price_tax_exc', 'quantity'];
+    protected $fillable = ['invoice_id', 'tax_id', 'name', 'reference', 'price_tax_inc', 'price_tax_exc', 'quantity', 'um'];
 
     protected $dates = ['created_at', 'updated_at'];
 
