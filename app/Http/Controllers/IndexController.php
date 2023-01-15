@@ -121,7 +121,7 @@ class IndexController extends Controller
         }
 
         $params = [
-            'id' => $invoiceBatch->starting_with,
+            'id' => InvoiceService::getNextNumber($contract->supplier, $invoiceBatch),
             'batch' => $invoiceBatch->batch,
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $tax,
