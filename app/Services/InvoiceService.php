@@ -8,17 +8,18 @@ use App\Models\InvoiceBatch;
 
 class InvoiceService
 {
-    public static function getNextNumber(Company $supplier, InvoiceBatch $invoiceBatch)
+    public static function getNextNumber(Company $supplier, InvoiceBatch $invoiceBatch): string
     {
+        $lastNr = $invoiceBatch->starting_with;
         $lastInvoice = Invoice::query()
             ->where('supplier_id', $supplier->id)
             ->where('batch_id', $invoiceBatch->id)
             ->first();
 
         if ($lastInvoice instanceof Invoice) {
-            return $lastInvoice->number + 1;
+            $lastNr = $lastInvoice->number;
         }
 
-        return $invoiceBatch->starting_with;
+        return str_pad($lastNr + 1, strlen($invoiceBatch->starting_with), '0', STR_PAD_LEFT);
     }
 }
