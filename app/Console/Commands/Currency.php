@@ -30,16 +30,6 @@ class Currency extends Command
     public function handle()
     {
         $this->updateHistory();
-
-        //$curs = new Bnr();
-        //$currencies = CurrencyModel::all();
-        //
-        ///** @var CurrencyModel $currency */
-        //foreach ($currencies as $currency) {
-        //    $currencyRate = CurrencyRate::firstOrNew(['currency_id' => $currency->id, 'day' => now()->toDateString()], ['value' => $curs->getExchangeRate($currency->code) * 10000]);
-        //    $currencyRate->saveOrFail();
-        //    $this->info(sprintf('Updated %s for %s with new value of %s', $currency->code, now()->toDateString(), $currencyRate->value / 10000));
-        //}
     }
 
     /**
