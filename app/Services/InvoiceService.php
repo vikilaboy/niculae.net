@@ -11,9 +11,12 @@ class InvoiceService
     public static function getNextNumber(Company $supplier, InvoiceBatch $invoiceBatch): string
     {
         $lastNr = $invoiceBatch->starting_with;
+
         $lastInvoice = Invoice::query()
+            ->select(['number'])
             ->where('supplier_id', $supplier->id)
             ->where('batch_id', $invoiceBatch->id)
+            ->orderBy('number', 'desc')
             ->first();
 
         if ($lastInvoice instanceof Invoice) {
