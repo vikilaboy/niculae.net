@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 
 use App\Models\Contract;
+use App\Models\Currency;
 use App\Models\CurrencyRate;
 use App\Models\Invoice;
 use App\Models\InvoiceBatch;
@@ -155,6 +156,61 @@ class IndexController extends Controller
         $view = 'invoice';
         if ($params['defaultLanguage'] !== App::getLocale()) {
             $view = 'invoice-'.$params['defaultLanguage'];
+        }
+
+        return view($view, $params);
+    }
+
+    public function show(Invoice $invoice)
+    {
+        $rate = 1;
+
+        if ($invoice->currency) {
+            $rate = CurrencyRate::getExchangeRate($invoice->issue_date, $invoice->currency);
+        }
+        $params = [
+            'id' => $invoice->number,
+            'batch' => $invoice->batch->batch,
+            'defaultCurrencyDiffersFromLocal' => $invoice->currency->is_local === Currency::IS_LOCAL_NO,
+            'tax' => $invoice->invoice_lines->first()->tax?->rate,
+            'defaultLanguage' => $invoice->lang,
+            'multiCurrency' => true,
+            'currency' => $invoice->currency,
+            'invoiceDefaultCurrency' => $invoice->currency,
+            'currencyRate' => $rate,
+            'issueDate' => $invoice->issue_date->toDateString(),
+            'dueDate' => $invoice->due_date->toDateString(),
+            'supplier' => $invoice->supplier,
+            'customer' => $invoice->customer,
+            'print' => false,
+            'totalTaxInLocalCurrency' => displayPrice($invoice->total_tax_inc * $rate),
+            'totalTaxInContractCurrency' => displayPrice($invoice->total_tax_inc, $invoice->currency->code),
+            'totalInLocalCurrency' => displayPrice($invoice->total * $rate),
+            'totalInContractCurrency' => displayPrice($invoice->total, $invoice->currency->code),
+        ];
+
+        $lines = $invoice->invoice_lines;
+
+        foreach ($lines as $line) {
+            $params['products'][] = [
+                'name' => $line->name,
+                'qty' => $line->quantity,
+                'um' => $line->um,
+                'unitPriceContract' => displayPrice($line->price_tax_exc, $invoice->currency->code),
+                'unitPriceLocal' => displayPrice($line->price_tax_exc * $rate),
+                'valueWithoutTaxInLocalCurrency' => displayPrice($line->price_tax_exc * $rate),
+                'valueWithoutTaxInContractCurrency' => displayPrice($line->price_tax_exc, $invoice->currency->code),
+                'vat' => $line->tax?->rate,
+                'totalTaxInLocalCurrency' => displayPrice($line->price_tax_inc * $rate),
+                'totalTaxInContractCurrency' => displayPrice($line->price_tax_inc, $invoice->currency->code),
+            ];
+        }
+
+
+        $view = 'invoice';
+
+        if ($invoice->lang !== App::getLocale()) {
+            $view = 'invoice-'.$invoice->lang;
         }
 
         return view($view, $params);

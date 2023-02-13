@@ -54,7 +54,7 @@ class Invoice extends Model
 
     public $timestamps = true;
 
-    public $dates = ['created_at', 'updated_at', 'deleted_at'];
+    public $dates = ['created_at', 'updated_at', 'deleted_at', 'issue_date', 'due_date'];
 
     public $attributes = [
         'type' => self::TYPE_INVOICE,
