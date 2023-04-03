@@ -12,6 +12,10 @@
 </head>
     <body>
         <div class="A4">
+            @if($status == \App\Models\Invoice::STATUS_CANCELED)
+                <p class="canceled">{{ __('Canceled') }}</p>
+                <p class="canceled">{{ __('Canceled', [], $defaultLanguage) }}</p>
+            @endif
             <div class="content">
                 <table class="table table-xs">
                     <tr>

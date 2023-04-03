@@ -13,6 +13,9 @@
 
 <body>
     <div class="A4">
+        @if($status == \App\Models\Invoice::STATUS_CANCELED)
+            <p>{{ __('Anulată', [], $defaultLanguage) }}</p>
+        @endif
         <div class="content">
             <table class="table table-xs">
                 <tr>
