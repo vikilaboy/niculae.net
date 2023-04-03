@@ -64,7 +64,7 @@ class IndexController extends Controller
 
         $lang = $request->get('lang', App::getLocale());
         $productName = $request->get('product', $contract->default_item_text);
-        $invoiceNumber = InvoiceService::getNextNumber($contract->supplier, $invoiceBatch);
+        $invoiceNumber = $request->get('inv-nr', InvoiceService::getNextNumber($contract->supplier, $invoiceBatch));
         if ($request->has('save')) {
 
             DB::beginTransaction();
