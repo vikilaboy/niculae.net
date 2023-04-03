@@ -185,6 +185,7 @@ class IndexController extends Controller
             'supplier' => $invoice->supplier,
             'customer' => $invoice->customer,
             'print' => false,
+            'status' => $invoice->status,
             'totalTaxInLocalCurrency' => displayPrice($invoice->total_tax_inc * $rate),
             'totalTaxInContractCurrency' => displayPrice($invoice->total_tax_inc, $invoice->currency->code),
             'totalInLocalCurrency' => displayPrice($invoice->total * $rate),
