@@ -27,7 +27,7 @@ class Currency extends Command
     /**
      * @throws Throwable
      */
-    public function handle()
+    public function handle(): void
     {
         $this->updateHistory();
     }
@@ -35,7 +35,7 @@ class Currency extends Command
     /**
      * @throws Throwable
      */
-    private function updateHistory()
+    private function updateHistory(): void
     {
         $currencies = CurrencyModel::query()->where('auto_update', CurrencyModel::AUTO_UPDATE_YES)->get();
 
@@ -44,7 +44,7 @@ class Currency extends Command
 
             $rates = Bnr::getExchangeRateHistory($currency->code);
             foreach ($rates as $date => $rate) {
-                $currencyRate = CurrencyRate::firstOrNew(['currency_id' => $currency->id, 'day' => $date], ['value' => $rate * 10000]);
+                $currencyRate = CurrencyRate::query()->firstOrNew(['currency_id' => $currency->id, 'day' => $date], ['value' => $rate * 10000]);
                 $currencyRate->saveOrFail();
                 $this->info(sprintf('Updated %s for %s with new value of %s', $currency->code, $date, $currencyRate->value / 10000));
             }
