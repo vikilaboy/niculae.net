@@ -1,7 +1,7 @@
 #ARG PHP_EXTENSIONS="amqp bcmath gd intl xdebug yaml apcu pdo_mysql igbinary redis"
 
 # Base image
-FROM thecodingmachine/php:8.1-v4-fpm
+FROM thecodingmachine/php:8.2-v4-fpm
 
 # Image Labels
 LABEL maintainer="El Nino <victor@niculae.net>"
