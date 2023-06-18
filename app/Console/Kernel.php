@@ -2,6 +2,8 @@
 
 namespace App\Console;
 
+use App\Console\Commands\Nbb;
+use App\Console\Commands\Rtf;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -16,6 +18,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->command('currency:update-rates')->dailyAt('17:00');
+        $schedule->command(Rtf::class)->mondays();
+        $schedule->command(Nbb::class)->lastDayOfMonth();
     }
 
     /**

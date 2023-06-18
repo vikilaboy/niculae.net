@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Contract;
+use App\Models\Invoice as InvoiceModel;
+use App\Notifications\InvoiceNotification;
+use App\Services\InvoiceService;
+use Illuminate\Console\Command;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
+
+class Nbb extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'invoice:nbb {--qty=160}';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Generate NBB invoice automatically';
+
+    public function handle(): int
+    {
+        /** @var Contract $contract */
+        $contract = Contract::query()->find(7);
+
+        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoice($contract);
+
+        if (!$lastIssuedInvoice instanceof InvoiceModel) {
+            return parent::INVALID;
+        }
+
+        $newIssueDate = now()->endOfMonth();
+        $productName = $contract->default_item_text;
+
+        $request = Request::create('/', 'GET', [
+            'contract' => $contract->id,
+            'invoice-batch' => $lastIssuedInvoice->batch_id,
+            'qty' => $this->option('qty'),
+            'lang' => 'ro',
+            'issue-date' => $newIssueDate->toDateString(),
+            //'due-date' => $newIssueDate->copy()->addMonth()->endOfMonth(),
+            'product' => $productName,
+        ]);
+
+        $url = 'https://crm.niculae.net'.$request->getRequestUri();
+
+        Notification::route('mail', 'victor@niculae.net')->notify(new InvoiceNotification($url, 'NBB'));
+
+        return parent::SUCCESS;
+    }
+}
