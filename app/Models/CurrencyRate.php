@@ -24,6 +24,10 @@ class CurrencyRate extends Model
 
     public static function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
     {
+        if ($carbon->isFuture()) {
+            $carbon = now();
+        }
+
         $currencyDate = clone $carbon;
 
         if ($carbon->format('l') == 'Monday') {
@@ -34,6 +38,7 @@ class CurrencyRate extends Model
             $currencyDate->subDay();
         }
 
+        /** @var CurrencyRate $currencyRate */
         $currencyRate = CurrencyRate::query()
             ->where('currency_id', $currency->id)
             ->where('day', $currencyDate->toDateString())
