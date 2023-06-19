@@ -8,7 +8,7 @@
           integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
 
     <link rel="stylesheet" href="{{ asset('css/invoice.css?v=22', true) }}">
-    <title>{{ $customer->name }} {{ $batch }}{{ $id }}</title>
+    <title>{{ $batch }}{{ $id }} {{ $customer->name }}</title>
 </head>
 
 <body>
