@@ -22,6 +22,10 @@ class Kernel extends ConsoleKernel
         $schedule->command(Nbb::class)->lastDayOfMonth()->at('17:35');
     }
 
+    protected function scheduleTimezone(): string
+    {
+        return 'Europe/Bucharest';
+    }
     /**
      * Register the commands for the application.
      *
