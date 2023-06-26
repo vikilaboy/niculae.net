@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Contract;
 use App\Notifications\InvoiceNotification;
 use App\Services\InvoiceService;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Http\Request;
 use App\Models\Invoice as InvoiceModel;
@@ -38,6 +39,11 @@ class Rtf extends Command
         }
 
         $lastIssueDate = $lastIssuedInvoice->issue_date;
+
+        if ($lastIssueDate->diffInDays() < 14) {
+            return parent::INVALID;
+        }
+
 
         $endWorkingDate = $lastIssueDate->copy()->addDays(13);
         $newIssueDate = $lastIssueDate->copy()->addWeeks(2);
