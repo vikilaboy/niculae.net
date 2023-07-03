@@ -24,6 +24,10 @@ class CurrencyRate extends Model
 
     public static function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
     {
+        if ($currency->is_local) {
+            return 1;
+        }
+
         if ($carbon->isFuture()) {
             $carbon = now();
         }
