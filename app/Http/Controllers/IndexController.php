@@ -2,54 +2,51 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Models\Contract;
 use App\Models\Currency;
 use App\Models\CurrencyRate;
 use App\Models\Invoice;
 use App\Models\InvoiceBatch;
-use App\Models\InvoiceLine;
 use App\Services\InvoiceService;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class IndexController extends Controller
 {
+    /**
+     * @throws Throwable
+     */
     public function index(Request $request)
     {
-        $contractArgument = $request->get('contract');
-
-        $contract = Contract::query()->find($contractArgument);
-
-        if (!$contract instanceof Contract) {
-            dd(__('Contract :contract was not found', ['contract' => $contractArgument]));
-        }
+        /** @var Contract $contract */
+        $contract = Contract::query()->findOrFail($request->get('contract'));
 
         try {
-            $submittedIssueDate = Carbon::parse($request->get('issue-date', now()->subDay()->toDateString()));
-        } catch (\Exception $exception) {
+            $issueDate = Carbon::parse($request->get('issue-date', now()->subDay()->toDateString()));
+        } catch (Exception $exception) {
             dd($exception->getMessage());
         }
 
         if ($request->get('due-date')) {
             try {
                 $dueDate = Carbon::parse($request->get('due-date'));
-            } catch (\Exception $exception) {
+            } catch (Exception $exception) {
                 dd($exception->getMessage());
             }
         } else {
-            $dueDate = clone $submittedIssueDate;
+            $dueDate = clone $issueDate;
             $dueDate->addDays($contract->invoice_due_date ?? 1);
         }
 
         $qty = (int)$request->get('qty', 168);
-
+        $status = $request->get('status', Invoice::STATUS_CREATED);
         $rate = 1;
 
         if ($contract->currency) {
-            $rate = CurrencyRate::getExchangeRate($submittedIssueDate, $contract->currency);
+            $rate = CurrencyRate::getExchangeRate($issueDate, $contract->currency);
         }
 
         /** @var InvoiceBatch $invoiceBatch */
@@ -65,55 +62,12 @@ class IndexController extends Controller
         $lang = $request->get('lang', App::getLocale());
         $productName = $request->get('product', $contract->default_item_text);
         $invoiceNumber = $request->get('inv-nr', InvoiceService::getNextNumber($contract->supplier, $invoiceBatch));
+
         if ($request->has('save')) {
+            $invoice = InvoiceService::create($contract, $issueDate, $dueDate, $invoiceBatch, $lang, $productName, $invoiceNumber,
+                $qty, $status);
 
-            DB::beginTransaction();
-
-            $invoice = new Invoice();
-            $invoice->fill([
-                'supplier_id' => $contract->supplier->id,
-                'customer_id' => $contract->customer->id,
-                'currency_id' => $contract->currency->id,
-                'batch_id' => $invoiceBatch->id,
-                'lang' => $lang,
-                'status' => $request->get('status', Invoice::STATUS_CREATED),
-                'number' => $invoiceNumber,
-                'issue_date' => $submittedIssueDate,
-                'due_date' => $dueDate,
-                'total' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
-                'total_items_tax_inc' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
-                'total_items_tax_exc' => $valueWithoutTaxInContractCurrency,
-                'total_tax_inc' => $totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency,
-                'total_tax_exc' => $valueWithoutTaxInContractCurrency,
-
-            ]);
-
-            try {
-                $invoice->saveOrFail();
-            } catch (\Throwable $e) {
-                DB::rollBack();
-                dd($e);
-            }
-
-            $invoiceLine = new InvoiceLine();
-            $invoiceLine->fill([
-                'invoice_id' => $invoice->id,
-                'tax_id' => $contract->tax?->id,
-                'name' => $productName,
-                'price_tax_inc' => $totalTaxInContractCurrency,
-                'price_tax_exc' => $valueWithoutTaxInContractCurrency,
-                'quantity' => $qty,
-                'um' => $contract->monetary_unit,
-            ]);
-
-            try {
-                $invoiceLine->saveOrFail();
-            } catch (\Throwable $e) {
-                DB::rollBack();
-                dd($e);
-            }
-
-            DB::commit();
+            return redirect()->route('invoice.show', ['invoice' => $invoice]);
         }
 
         $params = [
@@ -126,12 +80,12 @@ class IndexController extends Controller
             'currency' => $contract->currency,
             'invoiceDefaultCurrency' => $contract->invoiceDefaultCurrency,
             'currencyRate' => $rate,
-            'issueDate' => $submittedIssueDate->toDateString(),
+            'issueDate' => $issueDate->toDateString(),
             'dueDate' => $dueDate->toDateString(),
             'supplier' => $contract->supplier,
             'customer' => $contract->customer,
             'print' => false,
-            'status' => $request->get('status', Invoice::STATUS_CREATED),
+            'status' => $status,
             'totalTaxInLocalCurrency' => displayPrice($totalTaxInLocalCurrency),
             'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency, $contract->currency->code),
             'totalInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency + $totalTaxInLocalCurrency),

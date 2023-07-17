@@ -24,7 +24,7 @@
                         </td>
                         <td>
                             <div class="text-end">
-                                <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }}/ {{ __('Invoice', [], $defaultLanguage) }} #{{ $batch }}{{ $id }}</p>
+                                <p class="text-uppercase text-semibold fs-4">{{ __('Invoice') }} / {{ __('Invoice', [], $defaultLanguage) }} #{{ $batch }}{{ $id }}</p>
                                 <ul class="list-condensed list-unstyled fs-5">
                                     <li>{{ __('Issue date') }} ({{ __('Issue date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $issueDate }}</span></li>
                                     <li>{{ __('Due date') }} ({{ __('Due date', [], $defaultLanguage) }}): <span class="text-semibold">{{ $dueDate }}</span></li>
