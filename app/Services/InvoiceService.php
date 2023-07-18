@@ -87,12 +87,11 @@ class InvoiceService
             'number' => $invoiceNumber,
             'issue_date' => $issueDate,
             'due_date' => $dueDate,
-            'total' => ($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency) * 100,
-            'total_items_tax_inc' => ($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency) * 100,
-            'total_items_tax_exc' => ($valueWithoutTaxInContractCurrency) * 100,
-            'total_tax_inc' => ($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency) * 100,
-            'total_tax_exc' => ($valueWithoutTaxInContractCurrency) * 100,
-
+            'total' => ($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency),
+            'total_items_tax_inc' => ($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency),
+            'total_items_tax_exc' => ($valueWithoutTaxInContractCurrency),
+            'total_tax_inc' => ($totalTaxInContractCurrency + $valueWithoutTaxInContractCurrency),
+            'total_tax_exc' => ($valueWithoutTaxInContractCurrency),
         ]);
 
         $invoice->saveOrFail();
@@ -102,8 +101,8 @@ class InvoiceService
             'invoice_id' => $invoice->id,
             'tax_id' => $contract->tax?->id,
             'name' => $productName,
-            'price_tax_inc' => $totalTaxInContractCurrency * 100,
-            'price_tax_exc' => $valueWithoutTaxInContractCurrency * 100,
+            'price_tax_inc' => $tax / 100 * $unitPrice,
+            'price_tax_exc' => $contract->item_price,
             'quantity' => $qty,
             'um' => $contract->monetary_unit,
         ]);

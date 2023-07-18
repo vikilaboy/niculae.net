@@ -6,9 +6,9 @@ if (!function_exists('displayPrice')) {
         $numberFormatter = (new NumberFormatter('ro_RO', NumberFormatter::CURRENCY_ACCOUNTING));
 
         if ($currencyCode) {
-            return $numberFormatter->formatCurrency($price / 100, $currencyCode);
+            return $numberFormatter->formatCurrency($price, $currencyCode);
         }
 
-        return $numberFormatter->format($price / 100);
+        return $numberFormatter->format($price);
     }
 }
