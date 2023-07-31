@@ -109,12 +109,7 @@ class IndexController extends Controller
             ],
         ];
 
-        $view = 'invoice';
-        if ($params['defaultLanguage'] !== App::getLocale()) {
-            $view = 'invoice-'.$params['defaultLanguage'];
-        }
-
-        return view($view, $params);
+        return view('invoice-'.$params['defaultLanguage'], $params);
     }
 
     public function show(Invoice $invoice)
@@ -163,13 +158,6 @@ class IndexController extends Controller
             ];
         }
 
-
-        $view = 'invoice';
-
-        if ($invoice->lang !== App::getLocale()) {
-            $view = 'invoice-'.$invoice->lang;
-        }
-
-        return view($view, $params);
+        return view('invoice-'.$invoice->lang, $params);
     }
 }
