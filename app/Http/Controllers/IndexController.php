@@ -67,7 +67,7 @@ class IndexController extends Controller
             $invoice = InvoiceService::create($contract, $issueDate, $dueDate, $invoiceBatch, $lang, $productName, $invoiceNumber,
                 $qty, $status);
 
-            return redirect()->route('invoice.show', ['invoice' => $invoice]);
+            return redirect()->route('invoice.show', ['invoice' => $invoice, 'contract' => $contract]);
         }
 
         $params = [
@@ -112,17 +112,18 @@ class IndexController extends Controller
         return view('invoice-'.$params['defaultLanguage'], $params);
     }
 
-    public function show(Invoice $invoice)
+    public function show(Invoice $invoice, Contract $contract)
     {
         $rate = 1;
 
         if ($invoice->currency) {
             $rate = CurrencyRate::getExchangeRate($invoice->issue_date, $invoice->currency);
         }
+
         $params = [
             'id' => $invoice->number,
             'batch' => $invoice->batch->batch,
-            'defaultCurrencyDiffersFromLocal' => $invoice->currency->is_local === Currency::IS_LOCAL_NO,
+            'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $invoice->invoice_lines->first()->tax?->rate,
             'defaultLanguage' => $invoice->lang,
             'multiCurrency' => true,
