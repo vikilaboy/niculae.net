@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contract;
-use App\Models\Currency;
 use App\Models\CurrencyRate;
 use App\Models\Invoice;
 use App\Models\InvoiceBatch;
@@ -86,6 +85,10 @@ class IndexController extends Controller
             'customer' => $contract->customer,
             'print' => false,
             'status' => $status,
+
+            'subtotalInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency / 100),
+            'subtotalInContractCurrency' => displayPrice($valueWithoutTaxInContractCurrency / 100, $contract->currency->code),
+
             'totalTaxInLocalCurrency' => displayPrice($totalTaxInLocalCurrency / 100),
             'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency / 100, $contract->currency->code),
             'totalInLocalCurrency' => displayPrice($valueWithoutTaxInLocalCurrency / 100 + $totalTaxInLocalCurrency / 100),
@@ -120,6 +123,8 @@ class IndexController extends Controller
             $rate = CurrencyRate::getExchangeRate($invoice->issue_date, $invoice->currency);
         }
 
+        $totalTaxInContractCurrency = $invoice->total_tax_inc - $invoice->total_tax_exc;
+
         $params = [
             'id' => $invoice->number,
             'batch' => $invoice->batch->batch,
@@ -136,8 +141,10 @@ class IndexController extends Controller
             'customer' => $invoice->customer,
             'print' => false,
             'status' => $invoice->status,
-            'totalTaxInLocalCurrency' => displayPrice($invoice->total_tax_inc * $rate / 100),
-            'totalTaxInContractCurrency' => displayPrice($invoice->total_tax_inc / 100, $invoice->currency->code),
+            'subtotalInLocalCurrency' => displayPrice($invoice->total_tax_exc * $rate / 100),
+            'subtotalInContractCurrency' => displayPrice($invoice->total_tax_exc / 100, $invoice->currency->code),
+            'totalTaxInLocalCurrency' => displayPrice($totalTaxInContractCurrency * $rate / 100),
+            'totalTaxInContractCurrency' => displayPrice($totalTaxInContractCurrency / 100, $invoice->currency->code),
             'totalInLocalCurrency' => displayPrice($invoice->total * $rate / 100),
             'totalInContractCurrency' => displayPrice($invoice->total / 100, $invoice->currency->code),
         ];
@@ -145,6 +152,7 @@ class IndexController extends Controller
         $lines = $invoice->invoice_lines;
 
         foreach ($lines as $line) {
+            $vatValue = $line->price_tax_inc - $line->price_tax_exc;
             $params['products'][] = [
                 'name' => $line->name,
                 'qty' => $line->quantity,
@@ -154,8 +162,8 @@ class IndexController extends Controller
                 'valueWithoutTaxInContractCurrency' => displayPrice($line->price_tax_exc * $line->quantity / 100, $invoice->currency->code),
                 'valueWithoutTaxInLocalCurrency' => displayPrice($line->price_tax_exc * $line->quantity * $rate / 100),
                 'vat' => $line->tax?->rate,
-                'totalTaxInContractCurrency' => displayPrice($line->price_tax_inc / 100, $invoice->currency->code),
-                'totalTaxInLocalCurrency' => displayPrice($line->price_tax_inc * $rate / 100),
+                'totalTaxInContractCurrency' => displayPrice($vatValue * $line->quantity / 100, $invoice->currency->code),
+                'totalTaxInLocalCurrency' => displayPrice($vatValue * $line->quantity * $rate / 100),
             ];
         }
 

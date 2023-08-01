@@ -54,11 +54,16 @@ class Invoice extends Model
 
     public $timestamps = true;
 
-    public $dates = ['created_at', 'updated_at', 'deleted_at', 'issue_date', 'due_date'];
+    public array $dates = ['created_at', 'updated_at', 'deleted_at', 'issue_date', 'due_date'];
 
     public $attributes = [
         'type' => self::TYPE_INVOICE,
         'status' => self::STATUS_CREATED
+    ];
+
+    protected $casts = [
+        'issue_date' => 'date',
+        'due_date' => 'date'
     ];
 
     protected $fillable = [
