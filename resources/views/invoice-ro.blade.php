@@ -73,49 +73,7 @@
                 <th class="text-center">{{ __('Total VAT') }}</th>
             </tr>
             </thead>
-            <tbody>
-            @foreach($products as $k => $item)
-                <tr>
-                    <td>{{ ($loop->index + 1) }}</td>
-                    <td>{{ $item['name'] }}</td>
-                    <td>{{ $item['um'] }}</td>
-                    <td>{{ $item['qty'] }}</td>
-                    <td>
-                        @if($defaultCurrencyDiffersFromLocal)
-                            {{ $item['unitPriceContract'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['unitPriceLocal'] }}</small>
-                        @else
-                            {{ $item['unitPriceLocal'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['unitPriceContract'] }}</small>
-                        @endif
-                    </td>
-                    <td>{{ $item['vat'] ?? '-' }}</td>
-                    <td>
-                        @if($defaultCurrencyDiffersFromLocal)
-                            {{ $item['valueWithoutTaxInContractCurrency'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['valueWithoutTaxInLocalCurrency'] }}</small>
-                        @else
-                            {{ $item['valueWithoutTaxInLocalCurrency'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['valueWithoutTaxInContractCurrency'] }}</small>
-                        @endif
-
-                    </td>
-                    <td>
-                        @if($item['vat'])
-                            {{ $item['totalTaxInLocalCurrency'] }}
-                            <br>
-                            <small class="text-secondary">{{ $item['totalTaxInContractCurrency'] }}</small>
-                        @else
-                            {{ __('Transaction exempt with credit') }}
-                        @endif
-                    </td>
-                </tr>
-            @endforeach
-            </tbody>
+            @include('invoice-lines')
         </table>
     </div>
     <div class="footer">

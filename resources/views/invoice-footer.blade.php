@@ -8,9 +8,13 @@
                     <br>
                     <span class="fs-6 text-secondary">{{ $subtotalInLocalCurrency }}</span>
                 @else
-                    <span class="fs-6">{{ $subtotalInLocalCurrency }}</span>
-                    <br>
-                    <span class="fs-6 text-secondary">{{ $subtotalInContractCurrency }}</span>
+                    @if($isLocalCurrency)
+                        <span class="fs-6">{{ $subtotalInLocalCurrency }}</span>
+                    @else
+                        <span class="fs-6">{{ $subtotalInLocalCurrency }}</span>
+                        <br>
+                        <span class="fs-6 text-secondary">{{ $subtotalInContractCurrency }}</span>
+                    @endif
                 @endif
             </td>
         </tr>
@@ -23,9 +27,13 @@
                         <br>
                         <span class="fs-6 text-secondary">{{ $totalTaxInLocalCurrency }}</span>
                     @else
-                        <span class="fs-6">{{ $totalTaxInLocalCurrency }}</span>
-                        <br>
-                        <span class="fs-6 text-secondary">{{ $totalTaxInContractCurrency }}</span>
+                        @if($isLocalCurrency)
+                            <span class="fs-6">{{ $totalTaxInLocalCurrency }}</span>
+                        @else
+                            <span class="fs-6">{{ $totalTaxInLocalCurrency }}</span>
+                            <br>
+                            <span class="fs-6 text-secondary">{{ $totalTaxInContractCurrency }}</span>
+                        @endif
                     @endif
                 </td>
             </tr>
@@ -40,9 +48,13 @@
                     <br>
                     <span class="fs-6 text-secondary">{{ $totalInLocalCurrency }}</span>
                 @else
-                    <span class="fs-5">{{ $totalInLocalCurrency }}</span>
-                    <br>
-                    <span class="fs-6 text-secondary">{{ $totalInContractCurrency }}</span>
+                    @if($isLocalCurrency)
+                        <span class="fs-5">{{ $totalInLocalCurrency }}</span>
+                    @else
+                        <span class="fs-5">{{ $totalInLocalCurrency }}</span>
+                        <br>
+                        <span class="fs-6 text-secondary">{{ $totalInContractCurrency }}</span>
+                    @endif
                 @endif
             </td>
         </tr>

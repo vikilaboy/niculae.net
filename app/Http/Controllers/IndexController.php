@@ -134,6 +134,7 @@ class IndexController extends Controller
             'id' => $invoice->number,
             'batch' => $invoice->batch->batch,
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
+            'isLocalCurrency' => $invoice->currency->is_local,
             'tax' => $invoice->invoice_lines->first()->tax?->rate,
             'defaultLanguage' => $invoice->lang,
             'multiCurrency' => true,
