@@ -160,59 +160,7 @@
                     <br>
                     <span>{{ __('Signatures') }} / <span class="text-muted">{{ __('Signatures', [], $defaultLanguage) }}</span>:</span>
                 </td>
-                <td style="border-bottom: none;">
-                    <table class="table table-xs">
-                        <tr>
-                            <th style="border-top:none;" class="fs-6">{{ __('Subtotal') }}<br><span class="text-muted">{{ __('Subtotal') }}</span></th>
-                            <td style="border-top:none;" class="text-right">
-                                @if($defaultCurrencyDiffersFromLocal)
-                                    <span class="fs-6">{{ $subtotalInContractCurrency }}</span>
-                                    <br>
-                                    <span class="fs-6 text-secondary">{{ $subtotalInLocalCurrency }}</span>
-                                @else
-                                    <span class="fs-6">{{ $subtotalInLocalCurrency }}</span>
-                                    <br>
-                                    <span class="fs-6 text-secondary">{{ $subtotalInContractCurrency }}</span>
-                                @endif
-                            </td>
-                        </tr>
-                        @if($tax)
-                            <tr>
-                                <th class="fs-6">{{ __('Total tax') }}
-                                    <br>{{ __('Total tax', [], $defaultLanguage) }}</th>
-                                <td class="text-right">
-                                    @if($defaultCurrencyDiffersFromLocal)
-                                        <span class="fs-6">{{ $totalTaxInContractCurrency }}</span>
-                                        <br>
-                                        <span class="fs-6 text-secondary">{{ $totalTaxInLocalCurrency }}</span>
-                                    @else
-                                        <span class="fs-6">{{ $totalTaxInLocalCurrency }}</span>
-                                        <br>
-                                        <span class="fs-6 text-secondary">{{ $totalTaxInContractCurrency }}</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endif
-                        <tr>
-                            <th class="fs-5" style="border-bottom: none">
-                                {{ __('Total due') }}
-                                <br>
-                                <span class="text-muted">{{ __('Total due', [], $defaultLanguage) }}</span>
-                            </th>
-                            <td class="text-right" style="border-bottom: none;">
-                                @if($defaultCurrencyDiffersFromLocal)
-                                    <span class="fs-5">{{ $totalInContractCurrency }}</span>
-                                    <br>
-                                    <span class="fs-6 text-secondary">{{ $totalInLocalCurrency }}</span>
-                                @else
-                                    <span class="fs-5">{{ $totalInLocalCurrency }}</span>
-                                    <br>
-                                    <span class="fs-6 text-secondary">{{ $totalInContractCurrency }}</span>
-                                @endif
-                            </td>
-                        </tr>
-                    </table>
-                </td>
+                @include('invoice-footer')
             </tr>
         </table>
     </div>

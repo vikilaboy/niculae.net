@@ -115,7 +115,7 @@ class IndexController extends Controller
         return view('invoice-'.$params['defaultLanguage'], $params);
     }
 
-    public function show(Invoice $invoice, Contract $contract)
+    public function show(Invoice $invoice)
     {
         $rate = 1;
 
@@ -124,6 +124,11 @@ class IndexController extends Controller
         }
 
         $totalTaxInContractCurrency = $invoice->total_tax_inc - $invoice->total_tax_exc;
+
+        $contract = Contract::query()
+            ->where('supplier_id', $invoice->supplier_id)
+            ->where('customer_id', $invoice->customer_id)
+            ->firstOrFail();
 
         $params = [
             'id' => $invoice->number,
