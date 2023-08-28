@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\Contract;
 use App\Notifications\InvoiceNotification;
 use App\Services\InvoiceService;
-use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Http\Request;
 use App\Models\Invoice as InvoiceModel;

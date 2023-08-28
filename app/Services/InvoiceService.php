@@ -8,6 +8,7 @@ use App\Models\CurrencyRate;
 use App\Models\Invoice;
 use App\Models\InvoiceBatch;
 use App\Models\InvoiceLine;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -37,10 +38,9 @@ class InvoiceService
     {
         /** @var Invoice $invoice */
         $invoice = Invoice::query()
-            ->select('invoices.*')
-            ->join('contracts', 'invoices.customer_id', '=', 'contracts.customer_id')
-            ->where('contracts.id', $contract->id)
-            ->orderByDesc('invoices.id')
+            ->where('supplier_id', $contract->supplier->id)
+            ->where('customer_id', $contract->customer->id)
+            ->orderByDesc('id')
             ->first();
 
         return $invoice;
