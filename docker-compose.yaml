@@ -1,12 +1,16 @@
 version: '3.9'
 
 networks:
-  lb:
-    name: lb
-  backend:
-    driver: bridge
+  public:
+    name: public
+    external: true
   common_backend:
+    driver: bridge
     name: common_backend
+    external: true
+  niculae_backend:
+    driver: bridge
+    name: niculae_backend
 
 services:
     php-fpm:
@@ -32,7 +36,7 @@ services:
                 max-size: "50m"
         hostname: php-fpm.niculae.net
         networks:
-            - backend
+            - niculae_backend
             - common_backend
     nginx:
         env_file: ./.env
@@ -62,5 +66,5 @@ services:
                 max-size: "50m"
         hostname: nginx.${CONTAINER_NAME}.ro
         networks:
-            - backend
-            - lb
+            - niculae_backend
+            - public
