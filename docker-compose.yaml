@@ -52,7 +52,7 @@ services:
             - "traefik.middlewares.headers.contentTypeNosniff=true"
             - "traefik.port=80"
             - "traefix.port=443"
-            - "traefik.docker.network=lb"
+            - "traefik.docker.network=public"
         environment:
             - PHP_FPM_SOCK=php-fpm:9000
             - PHP_POST_MAX_SIZE=512M

@@ -101,7 +101,7 @@ class InvoiceService
             'invoice_id' => $invoice->id,
             'tax_id' => $contract->tax?->id,
             'name' => $productName,
-            'price_tax_inc' => $tax / 100 * $unitPrice,
+            'price_tax_inc' => $tax / 100 * $unitPrice + $unitPrice,
             'price_tax_exc' => $contract->item_price,
             'quantity' => $qty,
             'um' => $contract->monetary_unit,
