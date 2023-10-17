@@ -72,6 +72,7 @@ class IndexController extends Controller
         $params = [
             'id' => $invoiceNumber,
             'batch' => $invoiceBatch->batch,
+            'isLocalCurrency' => !$contract->defaultCurrencyDiffersFromLocal(),
             'defaultCurrencyDiffersFromLocal' => $contract->defaultCurrencyDiffersFromLocal(),
             'tax' => $tax,
             'defaultLanguage' => $lang,

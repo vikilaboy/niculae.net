@@ -43,7 +43,6 @@ class Rtf extends Command
             return parent::INVALID;
         }
 
-
         $endWorkingDate = $lastIssueDate->copy()->addDays(13);
         $newIssueDate = $lastIssueDate->copy()->addWeeks(2);
         $productName = __($contract->default_item_text,
