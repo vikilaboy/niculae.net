@@ -67,12 +67,9 @@ class InvoiceService
             $rate = CurrencyRate::getExchangeRate($issueDate, $contract->currency);
         }
 
-        $unitPrice = $contract->item_price * $rate;
-        $valueWithoutTaxInLocalCurrency = $qty * $unitPrice;
         $valueWithoutTaxInContractCurrency = $qty * $contract->item_price;
         $tax = $contract->tax?->rate;
         $totalTaxInContractCurrency = $tax / 100 * $valueWithoutTaxInContractCurrency;
-        $totalTaxInLocalCurrency = $tax / 100 * $valueWithoutTaxInLocalCurrency;
 
         DB::beginTransaction();
 
@@ -101,7 +98,7 @@ class InvoiceService
             'invoice_id' => $invoice->id,
             'tax_id' => $contract->tax?->id,
             'name' => $productName,
-            'price_tax_inc' => $tax / 100 * $unitPrice + $unitPrice,
+            'price_tax_inc' => $tax / 100 * $contract->item_price + $contract->item_price,
             'price_tax_exc' => $contract->item_price,
             'quantity' => $qty,
             'um' => $contract->monetary_unit,
