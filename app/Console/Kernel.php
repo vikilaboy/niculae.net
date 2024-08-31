@@ -2,8 +2,8 @@
 
 namespace App\Console;
 
-use App\Console\Commands\Nbb;
 use App\Console\Commands\Rtf;
+use App\Console\Commands\SubmitAndGo;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -19,7 +19,8 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('currency:update-rates')->dailyAt('17:00');
         $schedule->command(Rtf::class)->mondays()->at('14:30');
-        $schedule->command(Nbb::class)->lastDayOfMonth()->at('14:18');
+        //$schedule->command(Nbb::class)->lastDayOfMonth()->at('14:18');
+        $schedule->command(SubmitAndGo::class)->lastDayOfMonth()->at('14:18');
     }
 
     protected function scheduleTimezone(): string
