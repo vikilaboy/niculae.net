@@ -36,17 +36,18 @@ class SubmitAndGo extends Command
         if (!$lastIssuedInvoice instanceof InvoiceModel) {
             return parent::INVALID;
         }
-
-        $newIssueDate = now()->endOfMonth();
-        $productName = $contract->default_item_text;
+        
+        $startDate = now()->startOfMonth();
+        $endWorkingDate = now()->endOfMonth();
+        $productName = __($contract->default_item_text,['startDate' => $startDate->toDateString(), 'endDate' => $endWorkingDate->toDateString()]);
 
         $request = Request::create('/', 'GET', [
             'contract' => $contract->id,
             'invoice-batch' => $lastIssuedInvoice->batch_id,
             'qty' => $this->option('qty'),
             'lang' => 'ro',
-            'issue-date' => $newIssueDate->toDateString(),
-            //'due-date' => $newIssueDate->copy()->addMonth()->endOfMonth(),
+            'issue-date' => $endWorkingDate->toDateString(),
+            'due-date' => $endWorkingDate->addDays(15)->toDateString(),
             'product' => $productName,
         ]);
 
