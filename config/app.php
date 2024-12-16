@@ -216,10 +216,10 @@ return [
         'default' => 'RON',
         'external_url' => env('CURRENCY_EXTERNAL_URL'),
         'currency_rss_links' => [
-            'EUR' => 'https://www.bnr.ro/RSS_200003_EUR.aspx',
-            'USD' => 'https://www.bnr.ro/RSS_200004_USD.aspx',
-            'GBP' => 'https://www.bnr.ro/RSS_200014_GBP.aspx',
-            'CHF' => 'https://www.bnr.ro/RSS_200009_CHF.aspx',
+            'EUR' => 'https://www.bnro.ro/RSS_200003_EUR.aspx',
+            'USD' => 'https://www.bnro.ro/RSS_200004_USD.aspx',
+            'GBP' => 'https://www.bnro.ro/RSS_200014_GBP.aspx',
+            'CHF' => 'https://www.bnro.ro/RSS_200009_CHF.aspx',
         ],
         'external_currencies' => ['EUR', 'USD', 'GBP']
     ]
