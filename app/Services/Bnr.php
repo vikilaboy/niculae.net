@@ -51,29 +51,35 @@ class Bnr
     /**
      * @throws Exception
      */
-    public static function getExchangeRateHistory($currency): array
+    public static function getExchangeRateHistory($currency = null): array
     {
-        if (empty(config('app.currency.currency_rss_links')[$currency])) {
+        if (empty(config('app.currency.external_url'))) {
             throw new Exception(__('There is no link associated to the requested currency [:currency]',
                 ['currency' => $currency]));
         }
 
-        $feed = file_get_contents(config('app.currency.currency_rss_links')[$currency]);
-        $rss = simplexml_load_string($feed);
+        $xmlString = file_get_contents(config('app.currency.external_url'));
+        $xml = simplexml_load_string($xmlString);
+        $ns = $xml->getNamespaces(true);
+        $root = $xml->children($ns['']);
+        $body = $root->Body->children($ns['']);
+        $cube = $body->Cube;
+        $rates = [];
 
-        $ret = [];
+        foreach ($cube->Rate as $rate) {
+            $attrs = $rate->attributes();
+            $currency = (string)$attrs->currency;
+            $multiplier = isset($attrs->multiplier) ? (int)$attrs->multiplier : 1;
+            $value = (float)$rate;
+            $effectiveRate = $value / $multiplier;
 
-        /** @var SimpleXMLElement $element */
-        foreach ($rss->channel->item as $element) {
-            if (preg_match('/=(.*?)RON/', $element->title, $match) != 1) {
-                continue;
-            }
-
-            $date = Carbon::parse($element->pubDate);
-
-            $ret[$date->toDateString()] = trim($match[1]);
+            $rates[$currency] = [
+                'multiplier' => $multiplier,
+                'raw' => $value,
+                'rate' => $effectiveRate,
+            ];
         }
 
-        return $ret;
+        return $rates;
     }
 }

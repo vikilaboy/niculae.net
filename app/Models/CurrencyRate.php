@@ -20,7 +20,7 @@ class CurrencyRate extends Model
 
     protected $fillable = ['currency_id', 'value', 'day'];
 
-    protected $dates = ['created_at', 'updated_at', 'day'];
+    protected array $dates = ['created_at', 'updated_at', 'day'];
 
     public static function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
     {
