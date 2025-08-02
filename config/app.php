@@ -214,7 +214,8 @@ return [
 
     'currency' => [
         'default' => 'RON',
-        'external_url' => env('CURRENCY_EXTERNAL_URL'),
+        'daily_external_url' => env('DAILY_CURRENCY_EXTERNAL_URL'),
+        '10_days_external_url' => env('10_DAYS_CURRENCY_EXTERNAL_URL'),
         'external_currencies' => ['EUR', 'USD', 'GBP']
     ]
 ];

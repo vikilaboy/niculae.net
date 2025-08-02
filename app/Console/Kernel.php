@@ -17,9 +17,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('currency:update-rates')->dailyAt('17:00');
+        $schedule->command('currency:update-rates')->dailyAt('14:15');
         $schedule->command(Rtf::class)->mondays()->at('14:30');
-        //$schedule->command(Nbb::class)->lastDayOfMonth()->at('14:18');
         $schedule->command(SubmitAndGo::class)->lastDayOfMonth()->at('14:18');
     }
 
