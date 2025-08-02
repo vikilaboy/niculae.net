@@ -43,10 +43,12 @@ class Currency extends Command
         $today = now()->toDateString();
         /** @var CurrencyModel $currency */
         foreach ($currencies as $currency) {
-            foreach ($rates as $date => $rate) {
-                $currencyRate = CurrencyRate::query()->firstOrNew(['currency_id' => $currency->id, 'day' => $today], ['value' => $rate * 10000]);
-                $currencyRate->saveOrFail();
-                $this->info(sprintf('Updated %s for %s with new value of %s', $currency->code, $date, $currencyRate->value / 10000));
+            foreach ($rates as $iso => $rate) {
+                if ($currency->code === $iso) {
+                    $currencyRate = CurrencyRate::query()->firstOrNew(['currency_id' => $currency->id, 'day' => $today], ['value' => $rate['rate'] * 10000]);
+                    $currencyRate->saveOrFail();
+                    $this->info(sprintf('Updated %s for %s with new value of %s', $currency->code, $today, $currencyRate->value / 10000));
+                }
             }
         }
     }
