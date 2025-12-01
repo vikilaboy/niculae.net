@@ -63,7 +63,7 @@ class PrimeHire extends Command
             'contract' => $contract->id,
             'invoice-batch' => $lastIssuedInvoice->batch_id,
             'qty' => $qty,
-            'lang' => 'ro',
+            'lang' => 'en',
             'issue-date' => $endWorkingDate->toDateString(),
             'due-date' => $endWorkingDate->addDays(15)->toDateString(),
             'product' => $productName,
