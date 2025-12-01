@@ -17,7 +17,7 @@ class SubmitAndGo extends Command
      *
      * @var string
      */
-    protected $signature = 'invoice:submitandgo {--qty=160}';
+    protected $signature = 'invoice:submitandgo {--qty=60}';
 
     /**
      * The console command description.
@@ -31,12 +31,12 @@ class SubmitAndGo extends Command
         /** @var Contract $contract */
         $contract = Contract::query()->find(15);
 
-        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoice($contract);
+        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoiceByContract($contract);
 
         if (!$lastIssuedInvoice instanceof InvoiceModel) {
             return parent::INVALID;
         }
-        
+
         $startDate = now()->startOfMonth();
         $endWorkingDate = now()->endOfMonth();
         $productName = __($contract->default_item_text,['startDate' => $startDate->toDateString(), 'endDate' => $endWorkingDate->toDateString()]);

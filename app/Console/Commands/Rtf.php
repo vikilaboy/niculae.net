@@ -31,9 +31,10 @@ class Rtf extends Command
         /** @var Contract $contract */
         $contract = Contract::query()->find(5);
 
-        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoice($contract);
+        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoiceByContract($contract);
 
-        if (!$lastIssuedInvoice instanceof InvoiceModel) {
+        if ( ! $lastIssuedInvoice instanceof InvoiceModel) {
+            // this is the first invoice
             return parent::INVALID;
         }
 

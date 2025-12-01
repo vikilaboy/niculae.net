@@ -31,7 +31,7 @@ class Nbb extends Command
         /** @var Contract $contract */
         $contract = Contract::query()->find(7);
 
-        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoice($contract);
+        $lastIssuedInvoice = InvoiceService::getLastIssuedInvoiceByContract($contract);
 
         if (!$lastIssuedInvoice instanceof InvoiceModel) {
             return parent::INVALID;

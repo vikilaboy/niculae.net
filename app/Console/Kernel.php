@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Console\Commands\PrimeHire;
 use App\Console\Commands\Rtf;
 use App\Console\Commands\SubmitAndGo;
 use Illuminate\Console\Scheduling\Schedule;
@@ -20,6 +21,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('currency:update-rates')->dailyAt('14:15');
         $schedule->command(Rtf::class)->mondays()->at('14:30');
         $schedule->command(SubmitAndGo::class)->lastDayOfMonth()->at('14:18');
+        $schedule->command(PrimeHire::class)->monthlyOn(1, '15:00');
     }
 
     protected function scheduleTimezone(): string

@@ -4,11 +4,9 @@ namespace App\Services;
 
 use App\Models\Company;
 use App\Models\Contract;
-use App\Models\CurrencyRate;
 use App\Models\Invoice;
 use App\Models\InvoiceBatch;
 use App\Models\InvoiceLine;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -34,7 +32,7 @@ class InvoiceService
         return str_pad($lastNr + 1, strlen($invoiceBatch->starting_with), '0', STR_PAD_LEFT);
     }
 
-    public static function getLastIssuedInvoice(Contract $contract): ?Invoice
+    public static function getLastIssuedInvoiceByContract(Contract $contract): ?Invoice
     {
         /** @var Invoice $invoice */
         $invoice = Invoice::query()
@@ -42,6 +40,14 @@ class InvoiceService
             ->where('customer_id', $contract->customer->id)
             ->orderByDesc('id')
             ->first();
+
+        return $invoice;
+    }
+
+    public static function getLastIssuedInvoiceBySupplier(Company $supplier): ?Invoice
+    {
+        /** @var Invoice|null $invoice */
+        $invoice = Invoice::query()->where('supplier_id', $supplier->id)->orderByDesc('id')->first();
 
         return $invoice;
     }
@@ -61,12 +67,6 @@ class InvoiceService
         $status = Invoice::STATUS_CREATED,
     ): Invoice
     {
-        $rate = 1;
-
-        if ($contract->currency) {
-            $rate = CurrencyRate::getExchangeRate($issueDate, $contract->currency);
-        }
-
         $valueWithoutTaxInContractCurrency = $qty * $contract->item_price;
         $tax = $contract->tax?->rate;
         $totalTaxInContractCurrency = $tax / 100 * $valueWithoutTaxInContractCurrency;
