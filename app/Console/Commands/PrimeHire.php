@@ -6,8 +6,10 @@ use App\Models\Contract;
 use App\Models\Invoice as InvoiceModel;
 use App\Notifications\InvoiceNotification;
 use App\Services\InvoiceService;
+use Carbon\CarbonPeriod;
 use Illuminate\Console\Command;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Notification;
 
 class PrimeHire extends Command
@@ -17,7 +19,7 @@ class PrimeHire extends Command
      *
      * @var string
      */
-    protected $signature = 'invoice:prime-hire {--qty=60}';
+    protected $signature = 'invoice:prime-hire {--qty=}';
 
     /**
      * The console command description.
@@ -51,10 +53,16 @@ class PrimeHire extends Command
             ]
         );
 
+        $workingDays = CarbonPeriod::create($startDate, $endWorkingDate)
+            ->filter(fn (Carbon $date) => ! $date->isWeekend())
+            ->count();
+
+        $qty = $this->option('qty') ?? $workingDays * 8;
+
         $request = Request::create('/', 'GET', [
             'contract' => $contract->id,
             'invoice-batch' => $lastIssuedInvoice->batch_id,
-            'qty' => $this->option('qty'),
+            'qty' => $qty,
             'lang' => 'ro',
             'issue-date' => $endWorkingDate->toDateString(),
             'due-date' => $endWorkingDate->addDays(15)->toDateString(),
