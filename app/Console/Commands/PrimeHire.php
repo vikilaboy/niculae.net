@@ -64,7 +64,7 @@ class PrimeHire extends Command
             'invoice-batch' => $lastIssuedInvoice->batch_id,
             'qty' => $qty,
             'lang' => 'en',
-            'issue-date' => $endWorkingDate->toDateString(),
+            'issue-date' => now()->toDateString(),
             'due-date' => $endWorkingDate->addDays(15)->toDateString(),
             'product' => $productName,
         ]);
