@@ -52,7 +52,7 @@ class CurrencyRate extends Model
             ->first();
 
         $k = 0;
-        $currencyDateFromBeginning = clone $currencyDate;
+        $currencyDateFromBeginning = clone $carbon;
         while (!$currencyRate) {
             $currencyDateFromBeginning->subDay();
 
