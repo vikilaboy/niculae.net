@@ -52,19 +52,13 @@ class CurrencyRate extends Model
             ->first();
 
         $k = 0;
+        $currencyDateFromBeginning = clone $currencyDate;
         while (!$currencyRate) {
-            $currencyDate->subDay();
-
-            // Skip weekends
-            if ($currencyDate->format('l') == 'Sunday') {
-                $currencyDate->subDays(2);
-            } elseif ($currencyDate->format('l') == 'Saturday') {
-                $currencyDate->subDay();
-            }
+            $currencyDateFromBeginning->subDay();
 
             $currencyRate = CurrencyRate::query()
                 ->where('currency_id', $currency->id)
-                ->where('day', $currencyDate->toDateString())
+                ->where('day', $currencyDateFromBeginning->toDateString())
                 ->first();
 
             $k++;
