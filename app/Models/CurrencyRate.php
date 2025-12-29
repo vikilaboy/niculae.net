@@ -22,6 +22,9 @@ class CurrencyRate extends Model
 
     protected array $dates = ['created_at', 'updated_at', 'day'];
 
+    /**
+     * @throws \Exception
+     */
     public static function getExchangeRate(Carbon $carbon, Currency $currency = null): float|int
     {
         if ($currency->is_local) {
@@ -47,6 +50,28 @@ class CurrencyRate extends Model
             ->where('currency_id', $currency->id)
             ->where('day', $currencyDate->toDateString())
             ->first();
+
+        $k = 0;
+        while (!$currencyRate) {
+            $currencyDate->subDay();
+
+            // Skip weekends
+            if ($currencyDate->format('l') == 'Sunday') {
+                $currencyDate->subDays(2);
+            } elseif ($currencyDate->format('l') == 'Saturday') {
+                $currencyDate->subDay();
+            }
+
+            $currencyRate = CurrencyRate::query()
+                ->where('currency_id', $currency->id)
+                ->where('day', $currencyDate->toDateString())
+                ->first();
+
+            $k++;
+            if ($k > 7) {
+                throw new \Exception('Currency rate not found for currency ID ' . $currency->id);
+            }
+        }
 
         return $currencyRate->value / 10000;
     }
