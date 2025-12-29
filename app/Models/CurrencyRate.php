@@ -54,13 +54,12 @@ class CurrencyRate extends Model
         $k = 0;
         $currencyDateFromBeginning = clone $carbon;
         while (!$currencyRate) {
-            $currencyDateFromBeginning->subDay();
-
             $currencyRate = CurrencyRate::query()
                 ->where('currency_id', $currency->id)
                 ->where('day', $currencyDateFromBeginning->toDateString())
                 ->first();
 
+            $currencyDateFromBeginning->subDay();
             $k++;
             if ($k > 7) {
                 throw new \Exception('Currency rate not found for currency ID ' . $currency->id);
