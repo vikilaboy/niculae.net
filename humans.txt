@@ -1,0 +1,29 @@
+/* TEAM */
+
+  Victor Niculae
+  Senior Backend & Cloud Engineer
+  Tech Lead, Integrations · FieldPulse
+  Site:    niculae.net
+  GitHub:  github.com/victorniculae
+  From:    Bucharest, Romania
+
+
+/* SITE */
+
+  Last update:   2026-04-09
+  Language:      English
+  Doctype:       HTML5
+  IDE:           hand-written
+  Type:          single-page personal site
+
+  Standards:     HTML5, CSS3, JavaScript
+  Components:    none — vanilla
+  Fonts:         Geist, Geist Mono (Google Fonts)
+  Tracking:      none
+  Cookies:       none
+  Newsletter:    none
+
+
+/* THANKS */
+
+  All the people who answered "why?" before they answered "how?".

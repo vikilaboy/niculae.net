@@ -1,0 +1,36 @@
+# https://niculae.net/robots.txt
+# Personal site of Victor Niculae
+
+User-agent: *
+Allow: /
+
+# Block AI training crawlers (opt out of being scraped for model training).
+# Comment these out if you want to be included.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://niculae.net/sitemap.xml
