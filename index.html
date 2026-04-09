@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victor Niculae — Backend & Cloud Engineer</title>
+  <meta name="description" content="Backend &amp; cloud engineer. Fifteen years writing software. Currently working on three products at once.">
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ─────────── topbar ─────────── -->
+    <nav class="topbar">
+      <span class="mark">VN<span class="mark-dot">.</span></span>
+      <span class="status">
+        <span class="dot" aria-hidden="true"></span>
+        Open for new work · Q3—Q4 2026
+      </span>
+    </nav>
+
+    <!-- ─────────── hero ─────────── -->
+    <header class="hero">
+
+      <div class="hero-left">
+        <span class="fig-label">Fig. 01 / Index</span>
+
+        <h1 class="display">
+          Victor<br>Niculae<span class="display-dot">.</span>
+        </h1>
+
+        <p class="tagline">
+          I help product teams ship the parts that have to work &mdash; and keep working &mdash; long after the tutorial ends.
+        </p>
+        <p class="tagline tagline-sub">
+          Backend &amp; cloud engineering, fifteen years deep. Currently building three products in parallel from Bucharest.
+        </p>
+
+        <div class="hero-actions">
+          <a class="cta" href="#contact">
+            <span>Write to me</span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="cta-ghost" href="#now">
+            What I'm building
+          </a>
+        </div>
+      </div>
+
+      <!-- live status panel -->
+      <aside class="panel" aria-label="Current status">
+        <div class="panel-head">
+          <span class="dots" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="panel-title">vn / status.sh</span>
+          <span class="panel-meta">live</span>
+        </div>
+
+        <ul class="panel-body">
+          <li>
+            <span class="k">local_time</span>
+            <span class="v" id="js-time">—</span>
+          </li>
+          <li>
+            <span class="k">timezone</span>
+            <span class="v">Europe / Bucharest</span>
+          </li>
+          <li>
+            <span class="k">status</span>
+            <span class="v ok">available · Q3—Q4 2026</span>
+          </li>
+          <li>
+            <span class="k">now_shipping</span>
+            <span class="v">HMRC VAT module · ACS</span>
+          </li>
+          <li>
+            <span class="k">open_repos</span>
+            <span class="v">3</span>
+          </li>
+          <li>
+            <span class="k">php_since</span>
+            <span class="v">2009 · 15+ yrs</span>
+          </li>
+          <li>
+            <span class="k">laravel_since</span>
+            <span class="v">2017 · 9 yrs</span>
+          </li>
+          <li>
+            <span class="k">stack_today</span>
+            <span class="v">Laravel 12 · Next 16 · CF Workers · AWS</span>
+          </li>
+          <li>
+            <span class="k">past_clients</span>
+            <span class="v">eMAG · Adevărul · Oscar · RTF</span>
+          </li>
+        </ul>
+
+        <div class="panel-foot">
+          <span class="prompt">$</span>
+          <span class="prompt-text">cat readme.md</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </div>
+      </aside>
+
+    </header>
+
+    <!-- ─────────── trusted strip ─────────── -->
+    <div class="trusted">
+      <span class="trusted-label">Shipped for</span>
+      <span class="trusted-divider" aria-hidden="true"></span>
+      <ul class="trusted-list">
+        <li>eMAG</li>
+        <li>Adevărul Holding</li>
+        <li>Oscar Car Rental</li>
+        <li>Real Time Feedback</li>
+        <li>Apoteca</li>
+        <li>+ more</li>
+      </ul>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── now ─────────── -->
+    <section class="block" id="now">
+      <header class="block-head">
+        <span class="num">02</span>
+        <span class="label">Currently · in parallel</span>
+      </header>
+
+      <div class="block-body">
+        <p class="prose">
+          Three products. None of them have anything in common, and I prefer it that way.
+        </p>
+
+        <ul class="now-list">
+          <li>
+            <span class="kbd">RTF</span>
+            <div>
+              <h4>US real-time feedback SaaS</h4>
+              <p>Laravel, React, AWS. I build the conversational AI side — auto-replies, escalation policies, OpenAI integrations. Since 2022.</p>
+            </div>
+          </li>
+          <li>
+            <span class="kbd">ACS</span>
+            <div>
+              <h4>UK tax compliance platform</h4>
+              <p>Laravel 12 + Postgres on the backend, Next.js 16 on Cloudflare Workers on the frontend, two AWS Lambdas for sync &amp; cron. HMRC OAuth, VAT validation, the lot. From zero, last year.</p>
+            </div>
+          </li>
+          <li>
+            <span class="kbd">Apoteca</span>
+            <div>
+              <h4>SaaS e-commerce for a pharmacy chain</h4>
+              <p>Designed and built from zero in 2016 together with the client — a Romanian pharmacy chain — as a multi-tenant SaaS commerce platform. I wrote it in Phalcon, set up the Hetzner servers myself, and have run the whole thing alone ever since. Three payment integrations, two couriers, GDPR, e-prescriptions, one pandemic. Still in production today.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── thinking ─────────── -->
+    <section class="block">
+      <header class="block-head">
+        <span class="num">03</span>
+        <span class="label">Lately on my mind</span>
+      </header>
+
+      <div class="block-body thinking">
+        <article>
+          <h3>The new shape of writing code</h3>
+          <p>How AI actually changes the way I work — not as a buzzword. What I delegate, what I keep, where it slows me down. I use Claude Code daily across three repositories and I'm still finding the line.</p>
+        </article>
+
+        <article>
+          <h3>Edges, not servers</h3>
+          <p>I just put a Next.js 16 app on Cloudflare Workers for the UK tax platform. The trade-offs are not what I expected, and I find that interesting.</p>
+        </article>
+
+        <article>
+          <h3>Translation as craft</h3>
+          <p>Turning a non-technical requirement into a data model that won't betray you in six months. This is the part of the job I take most seriously.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── how I work ─────────── -->
+    <section class="block">
+      <header class="block-head">
+        <span class="num">04</span>
+        <span class="label">How I work</span>
+      </header>
+
+      <div class="block-body how">
+        <div class="how-row">
+          <span class="how-tag">why &gt; how</span>
+          <p>The worst mistakes I've made were when I jumped straight to <b>how</b>. Now, when someone says "we need a button that sends an email", I ask who opens it, what they do with it, and what bothers that person most today. The button usually ends up looking different. Sometimes it doesn't exist.</p>
+        </div>
+
+        <div class="how-row">
+          <span class="how-tag">translator</span>
+          <p>I've worked for years with founders, accountants, pharmacists, marketers, and people whose job is UK VAT. None of them speak my language and none of them have to. My job is to take what they say in their words and come back with something they can read without a headache. If I can't explain what I'm building without jargon, I haven't understood it.</p>
+        </div>
+
+        <div class="how-row">
+          <span class="how-tag">selective.stubborn</span>
+          <p>I'm not obsessed with "clean code". I've written ugly code that made money and elegant code nobody used. But I'm stubborn about three things: <b>the data model, the boundaries between components, and what happens when something breaks</b>. The rest can be refactored.</p>
+        </div>
+
+        <div class="how-row">
+          <span class="how-tag">one_year_test</span>
+          <p>I don't ship anything I wouldn't want to maintain a year from now. It's a simple test I run on every pull request. It works surprisingly well.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── declines ─────────── -->
+    <section class="block">
+      <header class="block-head">
+        <span class="num">05</span>
+        <span class="label">What I don't do</span>
+      </header>
+
+      <div class="block-body declines">
+        <ul>
+          <li><span class="x">×</span> Closing tickets without context. If you need someone to drain a Jira queue, I'm not your person.</li>
+          <li><span class="x">×</span> Projects where quality is the second priority "for now". <b>For now</b> never ends.</li>
+          <li><span class="x">×</span> Pretending to be a designer. I can ship a UI that works and doesn't insult you, but if your product lives or dies on UX, you need someone else as well.</li>
+          <li><span class="x">×</span> Working to invented deadlines. If the date is real — a launch, an event, a contract — I take it seriously. Otherwise I'll answer with a question.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── track record ─────────── -->
+    <section class="block">
+      <header class="block-head">
+        <span class="num">06</span>
+        <span class="label">Track record</span>
+      </header>
+
+      <div class="block-body">
+        <p class="prose">
+          A few of the places I've worked along the way. The thread is the same: building things that have to stay alive after launch.
+        </p>
+
+        <ol class="timeline">
+          <li>
+            <span class="t-year">2022 — now</span>
+            <div>
+              <h4>Real Time Feedback <span class="t-tag">current</span></h4>
+              <p>Senior backend &amp; cloud engineer on a US SaaS for real-time customer feedback. Laravel, React, AWS, OpenAI.</p>
+              <p class="t-outcome">→ took the conversational-AI side from prototype to production: auto-replies, escalation policies, OpenAI integration, real-time messaging.</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-year">2019 — 2022</span>
+            <div>
+              <h4>Oscar Car Rental</h4>
+              <p>Backend lead on a SaaS marketplace for car rentals. Laravel 9 / PHP 8.1, deep API work, third-party integrations.</p>
+              <p class="t-outcome">→ owned the backend through the marketplace's growth phase; the system still runs on the architecture I shaped.</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-year">2016 — 2018</span>
+            <div>
+              <h4>Adevărul Holding</h4>
+              <p>Decoupled CMS for one of Romania's largest media groups. This is where I started writing Laravel professionally — nine years ago.</p>
+              <p class="t-outcome">→ replaced a legacy publishing stack with a Laravel-based decoupled CMS that survived multiple editorial reorganisations.</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-year">2012 — 2014</span>
+            <div>
+              <h4>eMAG.ro</h4>
+              <p>Marketplace platform engineering at the largest e-commerce company in Central &amp; Eastern Europe.</p>
+              <p class="t-outcome">→ shipped marketplace features at the kind of scale that doesn't forgive shortcuts. Learned to respect databases the hard way.</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-year">2009 — 2012</span>
+            <div>
+              <h4>PHP &amp; web infrastructure roles</h4>
+              <p>Several earlier engineering positions across PHP, MySQL, Linux, and server administration.</p>
+              <p class="t-outcome">→ the years that taught me which mistakes are cheap to fix and which ones aren't.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="t-foot">
+          <span class="t-foot-k">Education ›</span>
+          M.Sc. Computer Science, Universitatea Româno-Americană din București (2009 — 2011).
+        </p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── engagement ─────────── -->
+    <section class="block">
+      <header class="block-head">
+        <span class="num">07</span>
+        <span class="label">How we'd work together</span>
+      </header>
+
+      <div class="block-body">
+        <ul class="engagement">
+          <li>
+            <span class="e-tag">model</span>
+            <p>Long-term engagements, not gigs. I work best as an embedded senior engineer on a product, ideally for three months or more. I take on one or two clients at a time so I can stay deep in the work.</p>
+          </li>
+          <li>
+            <span class="e-tag">cadence</span>
+            <p>Async-first. Weekly written sync, one short call when something needs a real conversation. I don't sit in standups for the sake of standups.</p>
+          </li>
+          <li>
+            <span class="e-tag">scope</span>
+            <p>Backend &amp; cloud first &mdash; APIs, data models, integrations, infrastructure, observability. I'll happily own a feature end-to-end including the frontend if it makes the result better.</p>
+          </li>
+          <li>
+            <span class="e-tag">rate</span>
+            <p>Day rate, billed in EUR, paid monthly. Senior European range. I'll send a clear number after a 30-minute call where we figure out whether the fit makes sense at all &mdash; for both of us.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- ─────────── contact ─────────── -->
+    <section class="block contact" id="contact">
+      <header class="block-head">
+        <span class="num">08</span>
+        <span class="label">Reach me</span>
+      </header>
+
+      <div class="block-body">
+        <p class="contact-prompt"><span>$</span> mail</p>
+
+        <a class="email"
+           href="#"
+           data-user="victor"
+           data-domain="niculae"
+           data-tld="net">
+          <span class="email-text">[ enable javascript to reveal ]</span>
+        </a>
+
+        <p class="contact-note">
+          Reply within twenty-four hours on weekdays. If you're writing about a project, two sentences about what you're trying to build and why goes a long way.
+        </p>
+
+        <ul class="links">
+          <li>
+            <a href="https://github.com/victorniculae" rel="me">
+              <span class="link-label">GitHub</span>
+              <span class="link-meta">→ where the code lives</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/victorniculae/" rel="me">
+              <span class="link-label">LinkedIn</span>
+              <span class="link-meta">→ up to date, rarely checked</span>
+            </a>
+          </li>
+          <li>
+            <a href="#"
+               data-user="victor"
+               data-domain="niculae"
+               data-tld="net">
+              <span class="link-label">Email</span>
+              <span class="link-meta email-meta">→ [ js required ]</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─────────── footer ─────────── -->
+    <footer>
+      <div class="foot-row">
+        <span>© 2026 · Victor Niculae</span>
+        <span>Bucharest 44.43°N · 26.10°E</span>
+      </div>
+      <div class="foot-row muted">
+        <span>Hand-written HTML · Geist + Geist Mono</span>
+        <span>No tracking · No cookies · No newsletter</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // ───── live local time (Bucharest) ─────
+    (function () {
+      const el = document.getElementById('js-time');
+      if (!el) return;
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Bucharest',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const tick = () => { el.textContent = fmt.format(new Date()) + ' EET'; };
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // ───── email obfuscation ─────
+    // assembles addresses from data-* attributes; keeps the literal string out of HTML source
+    (function () {
+      const links = document.querySelectorAll('a[data-user][data-domain][data-tld]');
+      links.forEach(a => {
+        const u = a.dataset.user;
+        const d = a.dataset.domain;
+        const t = a.dataset.tld;
+        const addr = u + '\u0040' + d + '.' + t;
+        a.setAttribute('href', 'mailto:' + addr);
+        const text = a.querySelector('.email-text');
+        if (text) {
+          text.innerHTML = '<span class="at-user">' + u + '</span><span class="at">@</span><span class="at-host">' + d + '.' + t + '</span>';
+        }
+        const meta = a.querySelector('.email-meta');
+        if (meta) meta.textContent = '→ ' + addr;
+      });
+    })();
+  </script>
+
+</body>
+</html>
