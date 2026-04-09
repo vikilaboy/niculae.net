@@ -595,14 +595,14 @@ main {
   .kbd-long { background: rgba(74, 222, 128, 0.10); }
 }
 
-.now-long h4 {
+.now-long h3 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.now-list h4 {
+.now-list h3 {
   font-family: var(--sans);
   font-weight: 600;
   font-size: 1.02rem;
@@ -745,7 +745,7 @@ main {
 
 .t-year::before { content: "› "; color: var(--muted-2); }
 
-.timeline h4 {
+.timeline h3 {
   font-family: var(--sans);
   font-weight: 600;
   font-size: 1.02rem;
