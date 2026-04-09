@@ -2,7 +2,7 @@
 
   Victor Niculae
   Senior Backend & Cloud Engineer
-  Tech Lead, Integrations · FieldPulse
+  Tech Lead, Integrations - FieldPulse
   Site:    niculae.net
   GitHub:  github.com/vikilaboy
   From:    Bucharest, Romania
@@ -17,7 +17,7 @@
   Type:          single-page personal site
 
   Standards:     HTML5, CSS3, JavaScript
-  Components:    none — vanilla
+  Components:    none - vanilla
   Fonts:         Geist, Geist Mono (Google Fonts)
   Tracking:      none
   Cookies:       none
