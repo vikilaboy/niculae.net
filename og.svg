@@ -33,7 +33,7 @@
         font-weight="500"
         fill="#8a8a82"
         letter-spacing="2.5"
-        text-anchor="end">EST. 2009  ·  15+ YRS</text>
+        text-anchor="end">EST. 2009</text>
 
   <!-- ───── divider line under top bar ───── -->
   <line x1="80" y1="135" x2="1120" y2="135" stroke="#1f1f1c" stroke-width="1"/>

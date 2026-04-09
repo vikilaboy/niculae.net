@@ -1,0 +1,21 @@
+# wrangler.toml — Cloudflare Workers Static Assets config
+# Deploys the contents of ./public as static assets bound to the Worker.
+# Everything outside ./public stays local and is NEVER served publicly.
+#
+# Deploy with:  npx wrangler deploy
+# Local dev:    npx wrangler dev
+
+name = "niculae-landing"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+
+# Optional: route the worker to the custom domain.
+# Configure niculae.net in the Cloudflare dashboard under
+# Workers & Pages → niculae-landing → Settings → Domains & Routes,
+# or uncomment and edit the route below.
+#
+# routes = [
+#   { pattern = "niculae.net", custom_domain = true }
+# ]

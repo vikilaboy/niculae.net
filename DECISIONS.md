@@ -196,6 +196,239 @@ Hetzner before adding any beacon JS.
 
 ---
 
+## Promoted RTF role to Tech Lead — major positioning shift
+
+Originally the RTF entry described Victor as *"Senior backend & cloud
+engineer"*. Then he clarified: he's **also Tech Lead at RTF, and he built
+the entire engineering team there from scratch**.
+
+This is a significant positioning shift. Victor now has **two parallel
+Tech Lead positions for two different US SaaS companies** (Realtime
+Feedback since 2022, FieldPulse Integrations since 2025). This is rare
+even for full-time staff engineers, and almost unheard of for contractors.
+
+**Three places updated**:
+
+1. Hero status panel: `current_role: Tech Lead · RTF + FieldPulse` (was
+   only "Tech Lead · FieldPulse Integrations")
+2. Currently · in parallel section (RTF entry): body now leads with
+   *"**Tech Lead** at Realtime Feedback. (...) I built the conversational
+   AI side end-to-end (...) and the entire engineering team that ships
+   it."*
+3. Track record (RTF entry): h4 changed from *"Realtime Feedback"* to
+   *"Realtime Feedback — Tech Lead"*. The second outcome line was
+   strengthened from *"built and grew"* to *"built the entire engineering
+   team from scratch"*.
+
+**Rule for the future**: when updating the page, both Tech Lead roles
+must remain visible. They reinforce each other — together they prove
+that Victor's technical leadership isn't a one-off, it's how he operates.
+Don't pick one to feature.
+
+---
+
+## Public / private folder split (privacy boundary)
+
+Originally everything lived flat in the project root: `index.html`,
+`style.css`, the assets, AND the `.md` files for Claude context
+(`CLAUDE.md`, `CONTENT.md`, `DECISIONS.md`, `README.md`). This worked for
+local development, but on a flat static deploy **all of those `.md`
+files would have been publicly accessible** at `niculae.net/CLAUDE.md`,
+`niculae.net/CONTENT.md`, etc.
+
+That's a real leak. CONTENT.md contains internal positioning notes,
+NDA-aware framings, "do not use these words" rules, and Victor's voice
+guidelines. Public exposure would (a) embarrass him in front of the
+exact leads he wants to convert and (b) hand his positioning playbook to
+competitors.
+
+**Fix**: split into `public/` (the deployed root) and the project root
+(local-only). The Cloudflare Workers `wrangler.toml` points at
+`./public` and **only** `./public` gets uploaded.
+
+```
+niculae-landing/
+├── public/              ← deployed
+│   └── (HTML, CSS, images, robots, sitemap, humans.txt)
+└── (everything else stays local — *.md, og.svg, wrangler.toml)
+```
+
+Rules added to `CLAUDE.md` (§ *File map and the public / private
+boundary*):
+
+1. Never put a `.md` file in `public/`
+2. Never put a build source (like `og.svg`) in `public/`
+3. Never edit `wrangler.toml`'s `[assets] directory` away from `./public`
+4. When unsure, default to private — easier to promote later than to
+   un-index after Google crawls
+
+Also added: `wrangler.toml` at project root with the new Cloudflare
+Workers Static Assets config (no Worker script needed — Cloudflare serves
+the directory directly since the static-assets-binding launch in late
+2024).
+
+The regeneration commands in `README.md` were updated so paths reflect
+the split: `og.svg` lives at the root and writes to `public/og.png`;
+favicons read `public/favicon.svg` and write back to `public/`.
+
+---
+
+## All year-based durations made dynamic (no annual maintenance)
+
+What started as "make the copyright year dynamic" expanded to "make every
+date that ages dynamic". Found and converted **five places** where
+hardcoded year-based durations would have required annual updates:
+
+| Location | Was | Now |
+|---|---|---|
+| Hero tagline subtitle | "fifteen years deep" | `#js-career-word` (2009 anchor) |
+| Status panel `php_since` | "2009 · 15+ yrs" | `#js-php-yrs` (2009 anchor) |
+| Status panel `laravel_since` | "2017 · 9 yrs" | `#js-laravel-yrs` (2017 anchor) |
+| Apoteca outcome line | "nine years of single-handed ownership" | `#js-apoteca-word` (2016 anchor) |
+| Adevărul Track record | "nine years ago" | `#js-laravel-word` (2017 anchor) |
+| Footer copyright | "© 2026" | `#js-year` (current year) |
+
+All updated in a single JS block at the bottom of the body. Three anchor
+constants at the top of the block — `CAREER_START`, `LARAVEL_START`,
+`APOTECA_START` — drive everything else. Change one constant and all
+related references update automatically.
+
+### Anchor alignment fix
+
+Discovered during this pass that the page had been using **two different
+anchors for "career years"**:
+
+- `php_since 2009` in the status panel implied 17 years today
+- `"fifteen years deep"` in the tagline implied 2011 anchor (15 years today)
+- `"nine years"` in the Apoteca outcome was actually wrong — already
+  10 years from 2016
+
+**Resolution**: standardised on **2009 as the canonical career anchor**
+(the documented PHP start year, also the year of his M.Sc. enrollment).
+This means today's tagline reads *"seventeen years deep"* instead of
+*"fifteen"*. If Victor prefers a different framing later, the only place
+to change is `CAREER_START` in the JS — the HTML fallback span will need
+a one-time matching edit too.
+
+### og.png
+
+Removed the *"15+ YRS"* text from `og.svg` (top-right area). The image is
+a static PNG and would have needed yearly regeneration just to keep that
+number accurate. Now the top-right just says *"EST. 2009"*, which never
+ages. og.png regenerated.
+
+### Rule for the future
+
+**Never hardcode a year-based duration on the page.** If you need to write
+*"X years of Y"*, wrap it in a `<span id="js-...">` and update the JS
+block. The constants are at the top of the script for a reason.
+
+---
+
+## Dynamic copyright year
+
+The footer copyright year was hardcoded as `2026`. Now wrapped in
+`<span id="js-year">` and updated by the inline JS at the bottom of the
+body, alongside the live local time and email obfuscation logic. (Now
+folded into the broader dynamic-dates block — see above.)
+
+---
+
+## Added: the bench / trusted collaborators framing
+
+Victor has, in reality:
+
+- **Built and grew the engineering team at RTF** since 2022 — recruited
+  backend, frontend, DevOps, and fullstack engineers alongside his
+  technical work. Major credential.
+- **A small curated network of engineers and designers** he's worked with
+  on production code for years. Brings them in when a project needs
+  skills outside his core (most commonly UI/UX).
+
+This was missing from the page entirely until now. Adding it does three
+things at once:
+
+1. **Upgrades positioning** from "senior individual contractor" to
+   "fractional CTO with curated bench". Different category, different
+   client type, different rate ceiling.
+2. **Solves the "I'm not a designer" hanging problem.** Previously the
+   page admitted he wasn't a designer and left the client thinking
+   *"so I need to find one myself?"*. Now the limitation flips into
+   evidence of maturity: *"knows his limits, has the right people for
+   them."*
+3. **Confirms scale.** Someone who has built a team for a US SaaS while
+   delivering technical work in parallel is operating at a different
+   level than a solo freelance Laravel dev.
+
+**Three concrete edits made**:
+
+1. Added a second outcome line under RTF in Track record:
+   *"→ built and grew the engineering team alongside the technical work
+   — backend, frontend, DevOps, fullstack."*
+2. Added a new bullet to the Engagement section between `scope` and
+   `rate`, tagged `the team`:
+   *"I bring people with me when the work needs them. Over the years
+   I've built a small circle of engineers and designers I trust
+   completely... I stay the technical lead and primary contact, but
+   when something needs hands or skills outside my core, you get the
+   right person on it instead of me pretending I can do everything."*
+3. Updated the *"What I don't do"* designer line from *"you'll need
+   someone else as well"* to *"When the product really needs UX, I
+   bring in someone I've worked with for years"*. Same honesty, no
+   client left dangling.
+
+**Hard rules** (also documented in CLAUDE.md § *Victor is not an agency*):
+
+- Never call him an agency, never write "team of N", "we", or "our team"
+- Never use the word "subcontract"
+- Don't quantify the bench size
+- Frame as *"I bring people with me"*, not *"I have a team"*
+- Victor stays primary contact and technical lead on every engagement
+
+---
+
+## Engagement model — never quantify clients, address focus head-on
+
+The first version of the *model* line in *How we'd work together* said:
+*"I take on one or two clients at a time so I can stay deep in the work,
+ideally for three months or more."*
+
+**Two problems**:
+
+1. **The status panel already shows three current clients** (RTF · FieldPulse
+   · ACS). A reader who scrolls back up notices the contradiction. You can't
+   claim "1-2 clients" when your own page lists three.
+2. **"One or two clients" raises the focus question** instead of resolving
+   it. A serious lead reads it and thinks: *"so I'm getting half your time
+   at most?"* — exactly the wrong signal for a Tech Lead position.
+3. **"Three months or more" is too short.** Victor's actual engagements are
+   measured in years (RTF since 2022, Apoteca since 2016). Saying "three
+   months" undersells the reality and makes him sound like a project
+   contractor instead of an embedded long-term partner.
+
+**Fix**: rewrote without quantifying clients at all. Instead, lean into the
+multi-client reality and convert it into a strength via the "written
+commitment of weekly time and focus" line. This signals the *real* answer
+to "will you be focused on me?" — not "yes I'm exclusive" (which would be a
+lie), but *"I won't sign you up unless I have the room, and the room I
+commit is in writing."*
+
+The new copy:
+
+> **Long-term engagements, measured in years.** I work best embedded into
+> a product and a team for the long haul — the deeper I go into a codebase,
+> the more useful I become. Every client gets a clear, written commitment
+> of weekly time and focus, and I don't take on work that overlaps with
+> what I've already promised.
+
+**Rule for the future**: never quantify the number of clients on the page.
+Address the focus question through commitment language ("written
+commitment", "room", "won't sign you up unless"), not through scarcity
+language ("only 1-2 at a time"). And always position engagements as
+"years", not "months".
+
+---
+
 ## AI mentions — load-bearing positioning, not enthusiasm
 
 The first version of *Lately on my mind / The new shape of writing code*

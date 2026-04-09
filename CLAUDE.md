@@ -36,12 +36,27 @@ Cloudflare edge-side option, never inject a third-party tracker.
 
 ### What the JS does (and doesn't do)
 
-The inline script at the end of `<body>` does exactly two things:
+The inline script at the end of `<body>` does exactly four things:
 
 1. Live-updates the local time (Europe/Bucharest) in the hero status panel.
 2. Assembles email addresses from `data-user` / `data-domain` / `data-tld`
    attributes so that the literal `victor@niculae.net` string is **never**
    present in the HTML source. This is anti-bot obfuscation.
+3. Updates the copyright year in the footer (`#js-year`).
+4. **Computes all year-based durations dynamically** from three anchor
+   constants — `CAREER_START` (2009), `LARAVEL_START` (2017),
+   `APOTECA_START` (2016) — and injects the results into 5 DOM nodes:
+   - `#js-career-word` — hero tagline ("seventeen years deep")
+   - `#js-php-yrs` — status panel ("17 yrs")
+   - `#js-laravel-yrs` — status panel ("9 yrs")
+   - `#js-apoteca-word` — Apoteca outcome ("ten years of single-handed...")
+   - `#js-laravel-word` — Adevărul Track record ("nine years ago")
+
+   **Rule**: never hardcode a year-based duration on this page that will
+   age. If you add a new "X years of Y" phrase, wrap it in a span with an
+   `id="js-..."` and update the JS block to compute and inject it. The
+   anchor constants live at the top of the script — change them there if
+   the start dates ever need to be re-stated.
 
 **Do not** add page tracking, third-party scripts, cookie banners, A/B testers,
 chat widgets, or newsletter forms. None of these belong here.
@@ -133,6 +148,64 @@ Rules when writing about AI on the page:
    four. This signals "I evaluate tools, I'm not married to one vendor",
    which is also a senior signal.
 
+## Two Tech Lead positions in parallel
+
+Victor currently holds **TWO Tech Lead positions simultaneously** at two
+different US SaaS companies:
+
+1. **Tech Lead at Realtime Feedback** (since 2022) — built the entire
+   engineering team from scratch + owns the conversational AI side of
+   the product end-to-end.
+2. **Tech Lead, Integrations at FieldPulse** (since 2025) — leads the
+   third-party integrations effort.
+
+This is the **single strongest senior signal on the page**. Two
+parallel Tech Lead positions for two different US companies is rare even
+for full-time staff engineers, and almost unheard of for contractors.
+Surface it where it matters; never downgrade it.
+
+When updating the page, make sure these two roles are visible in:
+- Hero status panel (`current_role: Tech Lead · RTF + FieldPulse`)
+- Currently · in parallel section (each entry's body starts with
+  the Tech Lead designation in `<b>`)
+- Track record section (each entry's `<h4>` includes the Tech Lead suffix)
+
+If you're tempted to pick "the most prominent" Tech Lead position to feature,
+**don't**. Both are real, both should be visible, both reinforce each other.
+
+## Victor is not an agency — but he has a trusted bench
+
+Victor has a small network of engineers and designers he's worked with for
+years and brings in when a project needs skills outside his core (most
+commonly UI/UX, but also additional backend / frontend / DevOps / fullstack
+hands). He also **built and grew the engineering team at RTF** — that's
+the credential that makes the bench-claim load-bearing.
+
+**The positioning rules are strict here:**
+
+1. **Victor is the technical lead and primary contact on every engagement.**
+   The client always works with him directly. The collaborators come and go
+   based on the work, but Victor is the constant.
+2. **Never call him an agency.** Never write "team of N", "we", or "our
+   agency". The voice stays first-person singular throughout the page.
+3. **Never use the word "subcontract".** It scales his perceived value
+   downward. The framing is *"I bring people with me"*, not *"I outsource"*.
+4. **Frame the bench as a *feature*, not as a *capacity hack*.** The
+   purpose is to turn his admitted limitations (most importantly "I'm not
+   a designer") from a liability into proof of maturity ("knows his limits,
+   has the right people for them").
+5. **The word "team" can be used carefully** — as in "the team I bring with
+   me" — but never as "my team" (sounds like employees) or "our team"
+   (sounds like agency). The current page uses the e-tag `the team` for
+   exactly this reason.
+6. **Don't quantify the bench.** No "I work with a team of 8". No
+   numbers. Stay vague — "a small circle", "people I trust completely".
+   Numbers anchor expectations and date the page.
+
+The RTF team-building is the **proof point** that this isn't aspirational
+— see his second outcome line in the Track record entry for RTF. Use it
+when defending the positioning to a skeptical reader.
+
 ## Naming & positioning rules (verbatim)
 
 These are exact phrasings that were chosen deliberately. Do not paraphrase
@@ -179,26 +252,60 @@ His commit author email across all of these is `victor@niculae.net`.
 For biographical facts that **don't** come from code (job titles, dates,
 positioning), see **`CONTENT.md`** in this folder.
 
-## File map
+## File map and the **public / private boundary**
+
+The project is split into two zones. **The boundary is load-bearing:**
+anything outside `public/` must NEVER be uploaded or served.
 
 ```
 niculae-landing/
-├── index.html            ← THE site
-├── style.css             ← all styles
-├── favicon.svg           ← modern browsers
-├── favicon-16.png        ← legacy fallback
-├── favicon-32.png        ← legacy fallback
-├── apple-touch-icon.png  ← iOS home screen, 180×180
-├── og.png                ← OG / Twitter / LinkedIn preview, 1200×630
-├── og.svg                ← editable source for og.png
-├── robots.txt            ← allows search engines, blocks AI training crawlers
-├── sitemap.xml           ← single URL, update lastmod when content changes
-├── humans.txt            ← linked from footer
-├── CLAUDE.md             ← this file
-├── README.md             ← deploy & regen instructions for humans
-├── CONTENT.md            ← biographical / positioning source of truth
-└── DECISIONS.md          ← design decisions log with rationale
+│
+├── public/               ← deployed (Cloudflare Workers Static Assets)
+│   ├── index.html
+│   ├── style.css
+│   ├── favicon.svg
+│   ├── favicon-16.png
+│   ├── favicon-32.png
+│   ├── apple-touch-icon.png
+│   ├── og.png
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── humans.txt
+│
+├── og.svg                ← build source for og.png — NOT served
+├── wrangler.toml         ← cloudflare config (points at ./public)
+│
+├── CLAUDE.md             ← this file — NOT served
+├── CONTENT.md            ← biographical source of truth — NOT served
+├── DECISIONS.md          ← design decisions log — NOT served
+└── README.md             ← deploy & regen instructions — NOT served
 ```
+
+### Rules for the boundary
+
+1. **Never** put a file with the suffix `.md` inside `public/`. Markdown
+   files are for context preservation, not for the public web. If Victor
+   ever wants a publicly visible markdown-rendered piece (e.g. a /notes
+   page), it must be rendered to HTML and placed in `public/` as HTML —
+   not as raw `.md`.
+2. **Never** put `og.svg` (or any other build source) inside `public/`.
+   Build sources stay at the project root.
+3. **Never** edit `wrangler.toml`'s `[assets] directory` away from
+   `./public`. The whole privacy boundary depends on it.
+4. **When generating / regenerating assets**, always read from the
+   correct location and write to the correct location:
+   - `og.svg` is at the **root**; `og.png` is written to `public/`
+   - `favicon.svg` is in `public/` (it's both source and public asset);
+     PNG variants are also written to `public/`
+   See `README.md` for the exact regen commands.
+5. **When adding a new public asset**, place it in `public/` and link to
+   it with an absolute path starting with `/` (e.g. `/new-image.png`).
+   Cloudflare Workers serves `public/` as the site root, so `/foo` maps
+   to `public/foo`.
+
+If you're ever unsure whether a file should be public, default to private.
+You can always promote a file to `public/` later; it's harder to clean up
+something that has already been indexed by Google.
 
 ## When working on this project
 

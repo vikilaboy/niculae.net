@@ -13,27 +13,46 @@
 - **Languages**: English (fluent), Romanian (native)
 - **Education**: M.Sc. Computer Science, Universitatea Româno-Americană
   din București (2009 — 2011); Engineer's Degree, same university (2006 — 2009)
-- **GitHub**: `https://github.com/victorniculae`
+- **GitHub**: `https://github.com/vikilaboy`
 - **LinkedIn**: `https://www.linkedin.com/in/victorniculae/` (kept up to
   date but rarely checked)
 
 ## Current title (top-of-stack)
 
-**Senior Backend & Cloud Engineer · Tech Lead, Integrations**
+**Senior Backend & Cloud Engineer · Tech Lead**
+
+Victor currently holds **two Tech Lead positions in parallel**:
+
+1. **Tech Lead at Realtime Feedback** (since 2022) — built the entire
+   engineering team from scratch + the conversational AI side of the
+   product end-to-end.
+2. **Tech Lead, Integrations** at FieldPulse (since 2025) — leading the
+   third-party integrations effort on a US field service management
+   software.
 
 The "Tech Lead" part is **load-bearing** in the positioning — it's what
-distinguishes him from a generic freelance Laravel dev. Always preserve it.
+distinguishes him from a generic freelance Laravel dev. Two Tech Lead
+positions held in parallel for different US SaaS companies is the
+strongest senior signal on the page. Always preserve it.
 
 ## Current engagements (3 active in parallel + 1 long-running)
 
-### 1. RTF — Realtime Feedback (since 2022)
+### 1. RTF — Realtime Feedback (since 2022) — **Tech Lead**
 
+- **Role: Tech Lead.** Victor is Tech Lead at Realtime Feedback. This is
+  one of his TWO Tech Lead positions (the other is FieldPulse Integrations).
 - **Brand name is "Realtime Feedback"** (one word, no hyphen) — not "Real Time"
 - US customer feedback platform
 - Stack: **Laravel + Next.js + HeroUI + AWS + Cloudflare + OpenAI + WebSockets**
-- His work: built most of the conversational AI side of the product
+- His work: built the conversational AI side of the product end-to-end
   (auto-replies, escalation policies, escalation notifications,
   OpenAI integrations, real-time messaging)
+- **Built the entire engineering team from scratch** at RTF alongside the
+  technical work — recruited and brought in backend, frontend, DevOps,
+  and fullstack engineers. The whole engineering org at RTF was assembled
+  by him. This is a **major credential** and the proof point for the
+  "I bring people with me" framing in the engagement section. Use it
+  when team-building or organizational signals are needed.
 - Internal tickets are tracked in YouTrack with `RTF-XXXX` codes
 - Has authored ~3000 commits on the main branch
 
@@ -168,9 +187,23 @@ adding new copy:
 
 ## Engagement model (rate / how he works)
 
-- **Long-term engagements, not gigs.** 3+ months minimum.
-- **One or two clients at a time** so he can stay deep in the work.
+- **Long-term engagements, measured in years** — not 3-month projects, not
+  gigs. RTF since 2022, Apoteca since 2016. The pattern is multi-year
+  partnerships, not project sprints.
+- **Each client gets a written commitment of weekly time and focus.** Victor
+  doesn't take on work that overlaps with existing commitments. This is the
+  honest answer to the "are you focused on me?" question — he is, because
+  he won't sign you up unless he has the room.
 - **Remote, async-first.** Works from Bucharest with clients across US, UK, EU.
+- **Has a curated network of trusted collaborators** — engineers and
+  designers he's worked with on real production code over the years
+  (backend, frontend, DevOps, UI/UX). When a project needs hands or
+  skills outside Victor's core (especially UI/UX), he brings them in.
+  **Important framing**: Victor stays the technical lead and primary
+  contact. He is not an agency. He doesn't subcontract. The collaborators
+  are people he trusts personally and brings in by name, not a pool of
+  freelancers he resells. Frame it as *"I bring people with me"*, never
+  as *"I have a team"* (which sounds agency-y).
 - **Weekly written sync, one short call when something needs a real
   conversation.** Doesn't sit in standups for the sake of standups.
 - **Day rate, billed monthly.**
@@ -181,11 +214,31 @@ adding new copy:
 
 ## Things he is **not**
 
-- Not a designer (can ship a UI that works and doesn't insult you, but
-  not the person to hire if your product lives or dies on UX)
+- Not a designer himself (can ship a UI that works and doesn't insult you).
+  When the product really needs UX, he brings in a designer he's worked
+  with for years.
 - Not a "drain my Jira queue" contractor
 - Not someone who joins projects where quality is "the second priority for now"
 - Not someone who works to invented deadlines
+- **Not an agency.** He has trusted collaborators but he is the technical
+  lead and primary contact on every engagement. Do not pitch him as a
+  team-of-N or as agency leadership.
+
+## Anchor years (drive all dynamic durations)
+
+The page computes all "X years of Y" durations from these three constants
+at the top of the inline JS block in `index.html`:
+
+```js
+const CAREER_START  = 2009;  // PHP / writing software professionally
+const LARAVEL_START = 2017;  // first Laravel job (Adevărul Holding)
+const APOTECA_START = 2016;  // first Apoteca commit, sole-author since
+```
+
+If any of these need to be re-stated, change the constant in the JS — the
+HTML fallback values may need a one-time matching edit too. Never
+hardcode a year-based duration on the page; always wrap it in a span and
+let the JS compute it.
 
 ## Things removed from the page deliberately
 

@@ -4,7 +4,7 @@
   Senior Backend & Cloud Engineer
   Tech Lead, Integrations · FieldPulse
   Site:    niculae.net
-  GitHub:  github.com/victorniculae
+  GitHub:  github.com/vikilaboy
   From:    Bucharest, Romania
 
 
