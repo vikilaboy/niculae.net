@@ -137,11 +137,14 @@ return [
         Features::emailVerification(),
         Features::updateProfileInformation(),
         Features::updatePasswords(),
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-            // 'window' => 0,
-        ]),
+        // 2FA is WIP and not fully wired (User lacks TwoFactorAuthenticatable,
+        // FortifyServiceProvider not registered). Disabled until completed so the
+        // two-factor endpoints are not exposed in production.
+        // Features::twoFactorAuthentication([
+        //     'confirm' => true,
+        //     'confirmPassword' => true,
+        //     // 'window' => 0,
+        // ]),
     ],
 
 ];
