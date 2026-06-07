@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Carbon\Carbon;
 use Exception;
 use SimpleXMLElement;
 
@@ -53,12 +52,12 @@ class Bnr
      */
     public static function getExchangeRateHistory($currency = null): array
     {
-        if (empty(config('app.currency.external_url'))) {
+        if (empty(config('app.currency.10_days_external_url'))) {
             throw new Exception(__('There is no link associated to the requested currency [:currency]',
                 ['currency' => $currency]));
         }
 
-        $xmlString = file_get_contents(config('app.currency.external_url'));
+        $xmlString = file_get_contents(config('app.currency.10_days_external_url'));
         $xml = simplexml_load_string($xmlString);
         $ns = $xml->getNamespaces(true);
         $root = $xml->children($ns['']);
